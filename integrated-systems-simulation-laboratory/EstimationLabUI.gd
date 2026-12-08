@@ -5,6 +5,7 @@ class_name EstimationLabUI
 @export var radar_sensor: Node
 @export var tracking_manager: TrackingManager
 @export var target: Node3D
+@export var engineering_grid: LabEngineeringGrid
 
 @export_group("Debug References")
 @export var tracking_debug: Node3D
@@ -29,6 +30,7 @@ func _ready() -> void:
 	bind_section(%TargetHeader, %TargetContent)
 	bind_section(%IdentificationHeader, %IdentificationContent)
 	bind_section(%DebugHeader, %DebugContent)
+	bind_section(%CameraHeader, %CameraContent)
 	bind_section(%BenchmarkHeader, %BenchmarkContent)
 	bind_section(%DiagnosticsHeader, %DiagnosticsContent)
 	bind_section(%AdvancedHeader, %AdvancedContent)
@@ -39,6 +41,15 @@ func _ready() -> void:
 
 
 func initialize_controls() -> void:
+	
+	if is_instance_valid(engineering_grid):
+		%GridToggle.set_pressed_no_signal(
+			engineering_grid.show_grid
+		)
+
+		%AxesToggle.set_pressed_no_signal(
+			engineering_grid.show_axes
+		)
 
 	# Sensor settings
 	if is_instance_valid(radar_sensor):
@@ -120,6 +131,16 @@ func initialize_controls() -> void:
 # ==========================================
 
 func connect_controls() -> void:
+	if is_instance_valid(engineering_grid):
+
+		%GridToggle.toggled.connect(
+			engineering_grid.set_grid_enabled
+		)
+
+		%AxesToggle.toggled.connect(
+			engineering_grid.set_axes_enabled
+		)
+	
 	%TargetTypeDropdown.item_selected.connect(_on_target_type_selected)
 	%FlightProfileDropdown.item_selected.connect(_on_flight_profile_selected)
 	%AffiliationDropdown.item_selected.connect(_on_affiliation_selected)

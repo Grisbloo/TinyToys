@@ -14,10 +14,10 @@
 [ext_resource type="Script" uid="uid://xm2774t3qf02" path="res://radar_noise_experiment.gd" id="11_elnow"]
 [ext_resource type="Script" uid="uid://vo8rckqa5o20" path="res://lab_filter_batch_benchmark.gd" id="11_i3xfn"]
 [ext_resource type="Script" uid="uid://bt382lloc8bku" path="res://lab_adaptive_sensor_benchmark.gd" id="12_i3xfn"]
-[ext_resource type="PackedScene" uid="uid://30vhhsi0tgo5" path="res://TrackingLabUi.tscn" id="12_vcr5o"]
+[ext_resource type="PackedScene" uid="uid://cy1o8c8cto5cc" path="res://EstimationLabUI.tscn" id="12_vcr5o"]
 [ext_resource type="Script" uid="uid://qbh1qe8gugnl" path="res://lab_sensorhealth_comparison.gd" id="13_i3xfn"]
-[ext_resource type="Script" uid="uid://wdi54jgtvbh4" path="res://EstimationLabUI.gd" id="14_543u8"]
 [ext_resource type="Script" uid="uid://drstv5wf808n5" path="res://lab_historical_trail.gd" id="18_qpt70"]
+[ext_resource type="Script" uid="uid://dhm3wd60mfqu" path="res://lab_sensor_visualizer.gd" id="19_teksm"]
 
 [sub_resource type="Environment" id="Environment_qtdp2"]
 background_mode = 1
@@ -25,6 +25,93 @@ background_color = Color(0.043137256, 0.078431375, 0.11764706, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.7058824, 0.7921569, 0.85490197, 1)
 ambient_light_energy = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3s2yw"]
+bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtdp2"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chc1y"]
+bg_color = Color(0.10980392, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22hly"]
+bg_color = Color(0.20392157, 0.28627452, 0.36862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sp8ja"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0l4l"]
+bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngf56"]
+bg_color = Color(0.10980392, 0.2509804, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gkvy"]
+bg_color = Color(0.21568628, 0.49019608, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c04ru"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xg7tw"]
+bg_color = Color(0.28627452, 0.14901961, 0.14901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejegb"]
+bg_color = Color(0.5294118, 0.2784314, 0.2784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyvmc"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4esgt"]
+bg_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5c27"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86ctg"]
+bg_color = Color(0.28627452, 0.14901961, 0.14901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tot10"]
+bg_color = Color(0.5294118, 0.2784314, 0.2784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qbh"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocq3v"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_08w04"]
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpt70"]
+albedo_color = Color(0.20392157, 0.28627452, 0.36862746, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qtdp2"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teksm"]
+albedo_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_08w04"]
+size = Vector3(1.8, 0.8, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hfu0y"]
+albedo_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_qtdp2"]
+inner_radius = 1.5
+outer_radius = 1.65
+ring_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08w04"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.43529412, 0.7254902, 0.8666667, 0.4)
 
 [node name="EstimationLab" type="Node3D" unique_id=480767763]
 
@@ -52,6 +139,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.221968, 2.616402, 0)
 script = ExtResource("4_p6e84")
 flight_profile = 4
+orbit_center = Vector3(0, 5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2067757541]
 transform = Transform3D(0.7880108, -0.28903556, 0.54359674, 0, 0.88294744, 0.4694715, -0.6156615, -0.36994863, 0.6957721, 35, 30, 45)
@@ -69,7 +157,7 @@ light_volumetric_fog_energy = 0.0
 script = ExtResource("10_tngon")
 radar_sensor = NodePath("../LaboratorySensor")
 ground_truth = NodePath("../LabTarget")
-print_observations = true
+print_filter_switches = false
 
 [node name="LabTrackingDebug" type="Node3D" parent="." unique_id=189285136 node_paths=PackedStringArray("target", "tracking_manager")]
 script = ExtResource("5_8sane")
@@ -110,16 +198,77 @@ run_on_start = false
 radar_sensor = NodePath("../LaboratorySensor")
 tracking_manager = NodePath("../TrackingManager")
 
-[node name="EstimationLabUI" parent="." unique_id=941233577 node_paths=PackedStringArray("radar_sensor", "tracking_manager", "target", "tracking_debug", "prediction_debug") instance=ExtResource("12_vcr5o")]
-script = ExtResource("14_543u8")
+[node name="EstimationLabUI" parent="." unique_id=941233577 node_paths=PackedStringArray("radar_sensor", "tracking_manager", "target", "engineering_grid", "tracking_debug", "prediction_debug") instance=ExtResource("12_vcr5o")]
 radar_sensor = NodePath("../LaboratorySensor")
 tracking_manager = NodePath("../TrackingManager")
 target = NodePath("../LabTarget")
+engineering_grid = NodePath("../EngineeringGrid")
 tracking_debug = NodePath("../LabTrackingDebug")
 prediction_debug = NodePath("../LabPreditictionDebug")
 
+[node name="DemoButton" parent="EstimationLabUI/MainLayout/TopBar" parent_id_path=PackedInt32Array(941233577, 917281565) index="3" unique_id=1960465904]
+theme_override_styles/normal = SubResource("StyleBoxFlat_3s2yw")
+
+[node name="SideBar" parent="EstimationLabUI/MainLayout/Workspace" parent_id_path=PackedInt32Array(941233577, 673872315) index="0" unique_id=248323355]
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtdp2")
+
+[node name="RadarHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="1" unique_id=1327281969]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
+[node name="TargetHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="3" unique_id=731728688]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
+[node name="IdentificationHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="5" unique_id=1720685662]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
+[node name="DebugHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="7" unique_id=2025531690]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
+[node name="BenchmarkHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="11" unique_id=1035453835]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
 [node name="BenchmarkDropdown" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" parent_id_path=PackedInt32Array(941233577, 795803295) index="0" unique_id=914078675]
 popup/item_1/text = "Scalar Forecast Comparison"
+
+[node name="RunBenchmarkButton" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" parent_id_path=PackedInt32Array(941233577, 795803295) index="2" unique_id=561680505]
+theme_override_styles/normal = SubResource("StyleBoxFlat_n0l4l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ngf56")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5gkvy")
+
+[node name="StopBenchmarkButton" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" parent_id_path=PackedInt32Array(941233577, 795803295) index="3" unique_id=1038088504]
+theme_override_styles/normal = SubResource("StyleBoxFlat_c04ru")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xg7tw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ejegb")
+
+[node name="BenchmarlProgressBar" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" parent_id_path=PackedInt32Array(941233577, 795803295) index="5" unique_id=944308333]
+theme_override_styles/background = SubResource("StyleBoxFlat_jyvmc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4esgt")
+
+[node name="DiagnosticsHeader" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="13" unique_id=1335200116]
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+
+[node name="ExitButton" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(941233577, 1023542028) index="17" unique_id=825321968]
+theme_override_styles/normal = SubResource("StyleBoxFlat_j5c27")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_86ctg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tot10")
+
+[node name="VisualizationPanel" parent="EstimationLabUI/MainLayout/Workspace/Dashboard/ObservationRow" parent_id_path=PackedInt32Array(941233577, 442385699) index="0" unique_id=1003413274]
+theme_override_styles/panel = SubResource("StyleBoxFlat_13qbh")
+
+[node name="HistoryPanel" parent="EstimationLabUI/MainLayout/Workspace/Dashboard/ObservationRow" parent_id_path=PackedInt32Array(941233577, 442385699) index="1" unique_id=1409900307]
+theme_override_styles/panel = SubResource("StyleBoxFlat_ocq3v")
 
 [node name="AdvancedSettings" parent="EstimationLabUI" index="3" unique_id=503735933 node_paths=PackedStringArray("benchmark_controller", "benchmark_dropdown", "advanced_content")]
 benchmark_controller = NodePath("../BenchmarkController")
@@ -143,11 +292,47 @@ source_camera = NodePath("../../Camera3D")
 [node name="StatusBarController" parent="EstimationLabUI" index="10" unique_id=1251365476 node_paths=PackedStringArray("tracking_manager")]
 tracking_manager = NodePath("../../TrackingManager")
 
+[node name="CameraPresetController" parent="EstimationLabUI" index="13" unique_id=1616439263 node_paths=PackedStringArray("camera")]
+camera = NodePath("../../Camera3D")
+
 [node name="HistoricalTrail" type="Node3D" parent="." unique_id=711110931 node_paths=PackedStringArray("source")]
 unique_name_in_owner = true
 script = ExtResource("18_qpt70")
 source = NodePath("../LabTarget")
 max_points = 100
+
+[node name="SensorVisualizer" type="Node3D" parent="." unique_id=190414906 node_paths=PackedStringArray("rotating_assembly")]
+script = ExtResource("19_teksm")
+rotating_assembly = NodePath("RotatingAssembly")
+
+[node name="Base" type="MeshInstance3D" parent="SensorVisualizer" unique_id=856785848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_08w04")
+surface_material_override/0 = SubResource("StandardMaterial3D_qpt70")
+
+[node name="Support" type="MeshInstance3D" parent="SensorVisualizer" unique_id=374778970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("CylinderMesh_qtdp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_teksm")
+
+[node name="RotatingAssembly" type="Node3D" parent="SensorVisualizer" unique_id=1841411725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+
+[node name="Dish" type="MeshInstance3D" parent="SensorVisualizer/RotatingAssembly" unique_id=1663934845]
+mesh = SubResource("BoxMesh_08w04")
+surface_material_override/0 = SubResource("StandardMaterial3D_hfu0y")
+
+[node name="OriginLabel" type="Label3D" parent="SensorVisualizer" unique_id=832297265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+billboard = 1
+modulate = Color(0.43529412, 0.7254902, 0.8666667, 1)
+text = "SENSOR ORIGIN"
+outline_size = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SensorVisualizer" unique_id=1905071130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_qtdp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_08w04")
 
 [editable path="Ground"]
 [editable path="LabTarget"]

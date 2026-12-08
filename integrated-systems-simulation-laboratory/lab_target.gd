@@ -1,4 +1,3 @@
-
 extends Node3D
 
 enum Affiliation {
@@ -44,6 +43,7 @@ enum ThreatKind {
 @export_group("Orbit Settings")
 @export_range(1.0, 100.0, 0.5) var orbit_radius: float = 15.0
 @export var orbit_clockwise: bool = false
+@export var orbit_center: Vector3 = Vector3(0.0, 5.0, 0.0)
 
 @export_group("Identification")
 @export var affiliation: Affiliation = Affiliation.NEUTRAL
@@ -202,13 +202,13 @@ func chaotic_movement(delta: float) -> void:
 	
 #PROFILE 5: Orbit
 func orbital_movement() -> void:
-	var angular_speed = speed / orbit_radius
-	var direction = -1.0 if orbit_clockwise else 1.0
+	var angular_speed: float = speed / orbit_radius
+	var direction: float = -1.0 if orbit_clockwise else 1.0
 
-	var angle = flight_time * angular_speed * direction
+	var angle: float = flight_time * angular_speed * direction
 
-	position = starting_position + Vector3(
-		(cos(angle) - 1.0) * orbit_radius,
+	global_position = orbit_center + Vector3(
+		cos(angle) * orbit_radius,
 		0.0,
 		sin(angle) * orbit_radius
 	)

@@ -1,21 +1,23 @@
-[gd_scene format=3 uid="uid://30vhhsi0tgo5"]
+[gd_scene format=3 uid="uid://cy1o8c8cto5cc"]
 
-[ext_resource type="Script" uid="uid://b24bwgi4y206p" path="res://TrackingLabUI.gd" id="1_gflnf"]
-[ext_resource type="Script" uid="uid://cqm5k4kgby0lh" path="res://return_to_menu.gd" id="2_chc1y"]
-[ext_resource type="Script" uid="uid://bvwpdqwt1ed03" path="res://Application_Controls.gd" id="2_hn7ul"]
-[ext_resource type="Script" uid="uid://co2tja8nu5cn4" path="res://lab_line_graph.gd" id="3_22hly"]
-[ext_resource type="Script" uid="uid://ch6fslgjxws67" path="res://advanced_settings.gd" id="3_h3m7q"]
-[ext_resource type="Script" uid="uid://dflh0r0jb44vu" path="res://lab_visualization_legend.gd" id="3_ngf56"]
-[ext_resource type="Script" uid="uid://clmt4xy574lp7" path="res://benchmark_controller.gd" id="3_whkn0"]
-[ext_resource type="Script" uid="uid://bffxctnbj21ry" path="res://results_display.gd" id="4_chc1y"]
-[ext_resource type="Script" uid="uid://u4fb33i807c4" path="res://lab_history_plot.gd" id="4_xg7tw"]
-[ext_resource type="Script" uid="uid://b24yhu2v43366" path="res://lab_bar_graph.gd" id="6_ejegb"]
-[ext_resource type="Script" uid="uid://reyqajuv8ki1" path="res://lab_dashboard_controller.gd" id="8_sp8ja"]
-[ext_resource type="Script" uid="uid://bgk0td177dsmf" path="res://lab_viewport_controller.gd" id="9_n0l4l"]
-[ext_resource type="Script" uid="uid://1enb680otr24" path="res://lab_benchmark_chart_controller.gd" id="12_c04ru"]
-[ext_resource type="Script" uid="uid://dfljtlpxc50fs" path="res://lab_history_controller.gd" id="14_ejegb"]
-[ext_resource type="Script" uid="uid://bgejwxp806ho" path="res://lab_status_bar.gd" id="15_jyvmc"]
-[ext_resource type="Script" uid="uid://r0x46d8m060l" path="res://lab_guided_demo.gd" id="16_4esgt"]
+[ext_resource type="Script" uid="uid://wdi54jgtvbh4" path="res://EstimationLabUI.gd" id="1_7wffs"]
+[ext_resource type="Script" uid="uid://cqm5k4kgby0lh" path="res://return_to_menu.gd" id="2_4trbb"]
+[ext_resource type="Script" uid="uid://dflh0r0jb44vu" path="res://lab_visualization_legend.gd" id="3_0qhht"]
+[ext_resource type="Script" uid="uid://u4fb33i807c4" path="res://lab_history_plot.gd" id="4_md2ml"]
+[ext_resource type="Script" uid="uid://co2tja8nu5cn4" path="res://lab_line_graph.gd" id="5_qeodk"]
+[ext_resource type="Script" uid="uid://b24yhu2v43366" path="res://lab_bar_graph.gd" id="6_2nt7o"]
+[ext_resource type="Script" uid="uid://bvwpdqwt1ed03" path="res://Application_Controls.gd" id="7_o5037"]
+[ext_resource type="Script" uid="uid://ch6fslgjxws67" path="res://advanced_settings.gd" id="8_16s5v"]
+[ext_resource type="Script" uid="uid://bffxctnbj21ry" path="res://results_display.gd" id="9_2tffp"]
+[ext_resource type="Script" uid="uid://clmt4xy574lp7" path="res://benchmark_controller.gd" id="10_7up65"]
+[ext_resource type="Script" uid="uid://reyqajuv8ki1" path="res://lab_dashboard_controller.gd" id="11_qgous"]
+[ext_resource type="Script" uid="uid://bgk0td177dsmf" path="res://lab_viewport_controller.gd" id="12_8r07q"]
+[ext_resource type="Script" uid="uid://1enb680otr24" path="res://lab_benchmark_chart_controller.gd" id="13_drmrl"]
+[ext_resource type="Script" uid="uid://dfljtlpxc50fs" path="res://lab_history_controller.gd" id="14_ngcln"]
+[ext_resource type="Script" uid="uid://bgejwxp806ho" path="res://lab_status_bar.gd" id="15_ul30i"]
+[ext_resource type="Script" uid="uid://r0x46d8m060l" path="res://lab_guided_demo.gd" id="16_7064q"]
+[ext_resource type="Script" uid="uid://djsd3v26c3qus" path="res://lab_dashboard_mode.gd" id="17_qtjmi"]
+[ext_resource type="Script" uid="uid://bbea38fmmfeg2" path="res://lab_camera_presets.gd" id="18_hbup1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3s2yw"]
 bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
@@ -72,10 +74,11 @@ bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocq3v"]
 bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
 
-[node name="TrackingLabUI" type="CanvasLayer" unique_id=941233577]
-script = ExtResource("1_gflnf")
+[node name="EstimationLabUI" type="CanvasLayer" unique_id=941233577]
+script = ExtResource("1_7wffs")
 
 [node name="DashboardBackground" type="ColorRect" parent="." unique_id=2369206]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -91,6 +94,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="TopBar" type="HBoxContainer" parent="MainLayout" unique_id=917281565]
@@ -112,6 +116,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
 text = "Synthetic Sensor Research & Analysis"
 
+[node name="DashBoardMode" type="OptionButton" parent="MainLayout/TopBar" unique_id=1713913605]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Laboratory Observation"
+popup/item_0/id = 0
+popup/item_1/text = "Synthetic Demonstration"
+popup/item_1/id = 1
+
 [node name="DemoButton" type="Button" parent="MainLayout/TopBar" unique_id=1960465904]
 unique_name_in_owner = true
 layout_mode = 2
@@ -127,6 +140,7 @@ text = "Stop Demo"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="SideBar" type="PanelContainer" parent="MainLayout/Workspace" unique_id=248323355]
@@ -348,6 +362,57 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Print Observations"
 
+[node name="GridToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=989107073]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Engineering Grid"
+
+[node name="AxesToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=1331546112]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Coordinate Axes"
+
+[node name="CameraHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1534830942]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Camera Configuration"
+
+[node name="CameraContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1490935276]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CameraPresetLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent" unique_id=1630322481]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Viewing preset"
+
+[node name="CameraPresetDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent" unique_id=1343754237]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 5
+popup/item_0/text = "Free Perspective"
+popup/item_0/id = 0
+popup/item_1/text = "Top Down"
+popup/item_1/id = 1
+popup/item_2/text = "Isometric"
+popup/item_2/id = 2
+popup/item_3/text = "Front View"
+popup/item_3/id = 3
+popup/item_4/text = "Side View"
+popup/item_4/id = 4
+
+[node name="CameraZoomLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent" unique_id=220431189]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orthographic Zoom"
+
+[node name="CameraZoomLevel" type="SpinBox" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent" unique_id=974060674]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 10.0
+max_value = 150.0
+value = 45.0
+
 [node name="BenchmarkHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1035453835]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
@@ -490,7 +555,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "Return to Main Menu"
-script = ExtResource("2_chc1y")
+script = ExtResource("2_4trbb")
 main_menu_path = "uid://0rdj8r2isnmm"
 
 [node name="ExitButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=825321968]
@@ -509,6 +574,7 @@ dialog_text = "Are you sure you want to exit?"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="ObservationRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=442385699]
@@ -517,6 +583,7 @@ custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
+mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="VisualizationPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow" unique_id=1003413274]
@@ -525,6 +592,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.8
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_13qbh")
 
 [node name="VisualizationLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel" unique_id=1807081252]
@@ -532,16 +600,17 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="VisualizationTitle" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=1682256698]
+[node name="Live 3D Laboratory Observation" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=1682256698]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Live 3D Laboratory Observation"
 
 [node name="Visualization Legend" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=277766647]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("3_ngf56")
+script = ExtResource("3_0qhht")
 
 [node name="3DObservationViewport" type="SubViewportContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=1713482337]
 unique_name_in_owner = true
@@ -566,6 +635,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ocq3v")
 
 [node name="HistoryLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel" unique_id=454605555]
@@ -578,12 +648,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
 text = "Synthetic Trajectory Demonstration — X/Z"
 
+[node name="HistorySourceLabel" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=11531448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+theme_override_font_sizes/font_size = 12
+text = "Independent synthetic experiment. Not a projection of the live 3D scene."
+autowrap_mode = 3
+
 [node name="HistoryPlot" type="Control" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=1913433578]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 200)
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("4_xg7tw")
+script = ExtResource("4_md2ml")
 max_points = 50
 
 [node name="HistoryControls" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=801088400]
@@ -649,6 +726,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="LiveErrorGraph" type="Control" parent="MainLayout/Workspace/Dashboard/AnalyticsRow" unique_id=186555645]
@@ -656,7 +734,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 180)
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("3_22hly")
+script = ExtResource("5_qeodk")
 graph_title = "Estimation Error Over Time"
 y_axis_label = "Error (world units)"
 max_samples = 100
@@ -666,7 +744,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 180)
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("6_ejegb")
+script = ExtResource("6_2nt7o")
 
 [node name="ResultsSummary" type="RichTextLabel" parent="MainLayout/Workspace/Dashboard/AnalyticsRow" unique_id=319535962]
 unique_name_in_owner = true
@@ -679,7 +757,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 180)
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("3_22hly")
+script = ExtResource("5_qeodk")
 graph_title = "Sensor Health / Innovation"
 y_axis_label = "Innovation EMA"
 
@@ -703,7 +781,7 @@ text = "WASD: Move · ALT: Cursor · ESC: Unlock · X: GUI"
 
 [node name="ApplicationController" type="Node" parent="." unique_id=1102374914 node_paths=PackedStringArray("open_results_button", "exit_button", "exit_confirmation", "benchmark_dropdown", "description_label")]
 unique_name_in_owner = true
-script = ExtResource("2_hn7ul")
+script = ExtResource("7_o5037")
 open_results_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/OpenResultsButton")
 exit_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/ExitButton")
 exit_confirmation = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/ExitConfirmation")
@@ -712,17 +790,17 @@ description_label = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/Sc
 
 [node name="AdvancedSettings" type="Node" parent="." unique_id=503735933]
 unique_name_in_owner = true
-script = ExtResource("3_h3m7q")
+script = ExtResource("8_16s5v")
 
 [node name="ResultsController" type="Node" parent="." unique_id=148286417 node_paths=PackedStringArray("benchmark_controller", "results_label")]
 unique_name_in_owner = true
-script = ExtResource("4_chc1y")
+script = ExtResource("9_2tffp")
 benchmark_controller = NodePath("../BenchmarkController")
 results_label = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/ResultsContent/ResultsLabel")
 
 [node name="BenchmarkController" type="Node3D" parent="." unique_id=1922848806 node_paths=PackedStringArray("benchmark_dropdown", "run_button", "stop_button", "status_label", "progress_bar", "noise_value")]
 unique_name_in_owner = true
-script = ExtResource("3_whkn0")
+script = ExtResource("10_7up65")
 benchmark_dropdown = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkDropdown")
 run_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/RunBenchmarkButton")
 stop_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/StopBenchmarkButton")
@@ -732,25 +810,25 @@ noise_value = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollCo
 
 [node name="DashboardController" type="Node" parent="." unique_id=1026253810 node_paths=PackedStringArray("sensor_health_graph")]
 unique_name_in_owner = true
-script = ExtResource("8_sp8ja")
+script = ExtResource("11_qgous")
 sensor_health_graph = NodePath("../MainLayout/Workspace/Dashboard/SensorHealthGraph")
 
 [node name="ViewportController" type="Node" parent="." unique_id=994193548 node_paths=PackedStringArray("observation_viewport", "observation_camera")]
 unique_name_in_owner = true
-script = ExtResource("9_n0l4l")
+script = ExtResource("12_8r07q")
 observation_viewport = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport")
 observation_camera = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport/ObservationCamera")
 
 [node name="BenchmarkChartController" type="Node" parent="." unique_id=366539415 node_paths=PackedStringArray("benchmark_controller", "benchmark_chart", "results_summary")]
 unique_name_in_owner = true
-script = ExtResource("12_c04ru")
+script = ExtResource("13_drmrl")
 benchmark_controller = NodePath("../BenchmarkController")
 benchmark_chart = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/BenchmarkChart")
 results_summary = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/ResultsSummary")
 
 [node name="HistoryController" type="Node" parent="." unique_id=1731398404 node_paths=PackedStringArray("history_plot", "freeze_button", "clear_button", "error_graph", "noise_control", "smoothing_control")]
 unique_name_in_owner = true
-script = ExtResource("14_ejegb")
+script = ExtResource("14_ngcln")
 history_plot = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryPlot")
 freeze_button = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls/FreezeHistory")
 clear_button = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls/ClearHistory")
@@ -760,15 +838,38 @@ smoothing_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/H
 
 [node name="StatusBarController" type="Node" parent="." unique_id=1251365476 node_paths=PackedStringArray("application_status", "benchmark_controller")]
 unique_name_in_owner = true
-script = ExtResource("15_jyvmc")
+script = ExtResource("15_ul30i")
 application_status = NodePath("../MainLayout/StatusBar/ApplicationStatus")
 benchmark_controller = NodePath("../BenchmarkController")
 
 [node name="GuidedDemoController" type="Node" parent="." unique_id=1478318411 node_paths=PackedStringArray("start_button", "stop_button", "explanation_label", "noise_control", "smoothing_control")]
 unique_name_in_owner = true
-script = ExtResource("16_4esgt")
+script = ExtResource("16_7064q")
 start_button = NodePath("../MainLayout/TopBar/DemoButton")
 stop_button = NodePath("../MainLayout/TopBar/StopDemoButton")
 explanation_label = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoExplaination")
 noise_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoNoiseRow/DemoNoiseValue")
 smoothing_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoSmoothingRow/DemoSmoothingValue")
+
+[node name="DashboardModeController" type="Node" parent="." unique_id=555655941 node_paths=PackedStringArray("mode_dropdown", "application_subtitle", "visualization_panel", "sensor_health_graph", "benchmark_chart", "results_summary", "history_panel", "error_graph", "demo_button", "stop_demo_button", "history_controller", "guided_demo_controller", "benchmark_controller")]
+unique_name_in_owner = true
+script = ExtResource("17_qtjmi")
+mode_dropdown = NodePath("../MainLayout/TopBar/DashBoardMode")
+application_subtitle = NodePath("../MainLayout/TopBar/ApplicationSubtitle")
+visualization_panel = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel")
+sensor_health_graph = NodePath("../MainLayout/Workspace/Dashboard/SensorHealthGraph")
+benchmark_chart = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/BenchmarkChart")
+results_summary = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/ResultsSummary")
+history_panel = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel")
+error_graph = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/LiveErrorGraph")
+demo_button = NodePath("../MainLayout/TopBar/DemoButton")
+stop_demo_button = NodePath("../MainLayout/TopBar/StopDemoButton")
+history_controller = NodePath("../HistoryController")
+guided_demo_controller = NodePath("../GuidedDemoController")
+benchmark_controller = NodePath("../BenchmarkController")
+
+[node name="CameraPresetController" type="Node" parent="." unique_id=1616439263 node_paths=PackedStringArray("preset_dropdown", "zoom_control")]
+unique_name_in_owner = true
+script = ExtResource("18_hbup1")
+preset_dropdown = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent/CameraPresetDropdown")
+zoom_control = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/CameraContent/CameraZoomLevel")

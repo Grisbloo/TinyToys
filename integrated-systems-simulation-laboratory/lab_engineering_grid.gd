@@ -182,13 +182,6 @@ func generate_labels() -> void:
 			z_axis_color
 		)
 
-		if i > 0 and value <= axis_length:
-			create_label(
-				"%.0f" % value,
-				Vector3(0.0, value, 0.0),
-				y_axis_color
-			)
-
 	create_label(
 		"X",
 		Vector3(axis_length + 2.0, 0.0, 0.0),
@@ -226,12 +219,21 @@ func create_label(
 	label.position = label_position
 	label.modulate = label_color
 
-	label.font_size = 48
-	label.pixel_size = 0.008
-	label.outline_size = 3
+	label.font_size = 32
+	label.pixel_size = 0.004
+	label.outline_size = 2
 
 	label.billboard = (
 		BaseMaterial3D.BILLBOARD_ENABLED
 	)
 
 	add_child(label)
+
+func set_grid_enabled(state: bool) -> void:
+	show_grid = state
+	rebuild_grid()
+
+
+func set_axes_enabled(state: bool) -> void:
+	show_axes = state
+	rebuild_grid()
