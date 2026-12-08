@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dw5gjlgnfvjxm"]
+
+[ext_resource type="Script" uid="uid://bgpcv2kfs3xmh" path="res://graph_test.gd" id="1_7i2dh"]
+[ext_resource type="Script" uid="uid://co2tja8nu5cn4" path="res://lab_line_graph.gd" id="2_u2tk6"]
+
+[node name="GraphTest" type="Control" unique_id=1672866951]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7i2dh")
+
+[node name="LineGraph" type="Control" parent="." unique_id=517281032]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_u2tk6")

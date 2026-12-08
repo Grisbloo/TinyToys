@@ -19,6 +19,13 @@ class_name RadarNoiseExperiment
 @export var mild_noise: float = 0.1
 @export var heavy_noise: float = 0.5
 
+@export_group("Recording")
+@export var recording_interval: float = 0.2
+
+var csv_file: FileAccess
+var csv_path: String = ""
+var recording_timer: float = 0.0
+
 var elapsed: float = 0.0
 var next_status_time: float = 0.0
 var current_phase: int = -1
@@ -77,6 +84,8 @@ func start_experiment() -> void:
 	print("Phase duration: ", phase_duration, " seconds")
 	print("==========================================")
 
+	open_recording()
+	
 	set_process(true)
 	change_phase(0)
 
@@ -99,6 +108,13 @@ func _process(delta: float) -> void:
 	if status_interval > 0.0 and elapsed >= next_status_time:
 		print_status()
 		next_status_time += status_interval
+		
+	recording_timer += delta
+
+	if recording_timer >= maxf(recording_interval, 0.01):
+
+		recording_timer = 0.0
+		record_sample()
 
 
 func change_phase(phase: int) -> void:
@@ -159,7 +175,7 @@ func print_status() -> void:
 func finish_experiment() -> void:
 	running = false
 	set_process(false)
-
+	close_recording()
 	restore_radar()
 
 	print("")
@@ -180,4 +196,100 @@ func restore_radar() -> void:
 
 
 func _exit_tree() -> void:
+	close_recording()
 	restore_radar()
+	
+func stop_experiment() -> void:
+	if not running:
+		return
+
+	running = false
+	set_process(false)
+	close_recording()
+	restore_radar()
+
+	print("")
+	print("========== EXPERIMENT CANCELLED ==========")
+	print("Elapsed time: ", snappedf(elapsed, 0.1), " s")
+	print("Original measurement noise restored.")
+	print("===========================================")
+
+
+func is_running() -> bool:
+	return running
+
+
+func get_progress() -> float:
+	var total_duration: float = phase_duration * 4.0
+
+	if total_duration <= 0.0:
+		return 0.0
+
+	return clampf(elapsed / total_duration, 0.0, 1.0)
+
+
+func get_phase_name() -> String:
+	match current_phase:
+		0:
+			return "Clear"
+		1:
+			return "Mild interference"
+		2:
+			return "Heavy interference"
+		3:
+			return "Recovery"
+
+	return "Waiting"
+
+func open_recording() -> void:
+
+	recording_timer = 0.0
+
+	csv_path = "user://lab_radar_noise_%s.csv" % [
+		str(Time.get_unix_time_from_system())
+	]
+
+	csv_file = FileAccess.open(
+		csv_path,
+		FileAccess.WRITE
+	)
+
+	if csv_file == null:
+		push_error("Radar experiment: CSV creation failed.")
+		return
+
+	csv_file.store_csv_line(PackedStringArray([
+		"time",
+		"phase",
+		"measurement_noise",
+		"innovation_ema",
+		"sensor_health",
+		"observation_count"
+	]))
+
+
+func record_sample() -> void:
+
+	if csv_file == null:
+		return
+
+	csv_file.store_csv_line(PackedStringArray([
+		str(elapsed),
+		get_phase_name(),
+		str(radar_sensor.get("measurement_error")),
+		str(tracking_manager.innovation_ema),
+		str(tracking_manager.sensor_health_status),
+		str(tracking_manager.observation_count)
+	]))
+
+
+func close_recording() -> void:
+
+	if csv_file == null:
+		return
+
+	csv_file.flush()
+	csv_file.close()
+	csv_file = null
+
+	print("CSV: ", ProjectSettings.globalize_path(csv_path))

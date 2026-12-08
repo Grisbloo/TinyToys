@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://0rdj8r2isnmm"]
+
+[ext_resource type="Script" uid="uid://drietatlt0nv7" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://qpnod4qyiquk" path="res://cwis_simulator.tscn" id="2_fu7sn"]
+[ext_resource type="PackedScene" uid="uid://byyy5u83qjq4j" path="res://estimation_lab.tscn" id="3_jix8l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtdp2"]
+bg_color = Color(0.20392157, 0.28627452, 0.24313726, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08w04"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ax40n"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[node name="MainMenu" type="Control" unique_id=2113504062]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+cwis_scene = ExtResource("2_fu7sn")
+laboratory_scene = ExtResource("3_jix8l")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1202022572]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.09803922, 0.13725491, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1572538027]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=353488518]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 60)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=606849160]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+theme_override_font_sizes/font_size = 42
+text = "SENSOR SYSTEMS"
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=201493786]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+theme_override_font_sizes/font_size = 20
+text = "Simulation & Estimation Laboratory"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=920437975]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CwisButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=809047901]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_qtdp2")
+text = "CWIS Simulation Sandbox"
+
+[node name="CwisDescription" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1246980297]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Interactive military-themed 3D simulation"
+
+[node name="LabButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1336554938]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_08w04")
+text = "Estimation Laboratory"
+
+[node name="LabDescription" type="Label" parent="CenterContainer/VBoxContainer" unique_id=523322557]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Sensor estimation, experiments and statistical analysis"
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=910395456]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1368862106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ax40n")
+text = "Exit Application"
+
+[node name="VersionLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=52726031]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Version 1.0 — Development Build"

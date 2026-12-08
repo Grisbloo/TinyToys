@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dc3ommosmt0qq"]
+
+[ext_resource type="PackedScene" uid="uid://cxl51rcumr0jq" path="res://little_motorist.tscn" id="1_1oj5k"]
+
+[node name="MainGame" type="Node3D" unique_id=343830065]
+
+[node name="Little motorist" parent="." unique_id=991375120 instance=ExtResource("1_1oj5k")]
+
+[node name="Narrator" type="Node3D" parent="." unique_id=267933338]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Narrator" unique_id=746334586]
+
+[node name="WorldManager" type="Node3D" parent="." unique_id=154401185]
+
+[node name="ActiveSections" type="Node3D" parent="WorldManager" unique_id=1783418976]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1721699714]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 11.60355, 0)

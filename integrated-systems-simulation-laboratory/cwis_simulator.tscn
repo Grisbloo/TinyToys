@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://qpnod4qyiquk"]
+
+[ext_resource type="PackedScene" uid="uid://blcloj0lylae6" path="res://ground.tscn" id="1_sxfn3"]
+[ext_resource type="PackedScene" uid="uid://bjqqydbi2mj4n" path="res://cwis.tscn" id="2_krhdg"]
+[ext_resource type="PackedScene" uid="uid://dcurv1oxgdfe6" path="res://target.tscn" id="3_vc8i3"]
+[ext_resource type="Script" uid="uid://dxsv4rvk724u0" path="res://camera_3d.gd" id="4_3qosx"]
+[ext_resource type="Script" uid="uid://dtj5wcyxb88u7" path="res://simulation_manager.gd" id="5_b8ga1"]
+[ext_resource type="Script" uid="uid://ddvblfab4kmea" path="res://simulator_ui.gd" id="5_ec5pi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unaer"]
+bg_color = Color(0.08235294, 0.12156863, 0.09803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owcyk"]
+bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbe3e"]
+bg_color = Color(0.4392157, 0.35686275, 0.1882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmgas"]
+bg_color = Color(0.20392157, 0.28627452, 0.24313726, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8ga1"]
+bg_color = Color(0.13725491, 0.19215687, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idmru"]
+bg_color = Color(0.20392157, 0.28627452, 0.24313726, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sxfn3"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krhdg"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[node name="CwisSimulator" type="Node3D" unique_id=536056202]
+
+[node name="Ground" parent="." unique_id=838507877 instance=ExtResource("1_sxfn3")]
+unique_name_in_owner = true
+
+[node name="Enviroment" type="Node3D" parent="." unique_id=598002119]
+unique_name_in_owner = true
+
+[node name="CwisTurret" parent="." unique_id=2117633113 node_paths=PackedStringArray("target") instance=ExtResource("2_krhdg")]
+unique_name_in_owner = true
+target = NodePath("../Target")
+tracking_mode = 4
+show_prediction_marker = true
+firing_enabled = true
+
+[node name="Target" parent="." unique_id=1902841927 instance=ExtResource("3_vc8i3")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.221968, 2.616402, 0)
+flight_profile = 4
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2091805168]
+unique_name_in_owner = true
+process_mode = 3
+transform = Transform3D(-0.02266378, 0.39854234, -0.91687, 0.0014081374, 0.9171174, 0.39861512, 0.9997422, 0.0077430606, -0.021346547, -0.7840252, 2.9415088, 0.12104654)
+current = true
+fov = 134.9
+script = ExtResource("4_3qosx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=415999981]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 41.62961, 0)
+light_energy = 3.059
+light_indirect_energy = 10.03
+light_volumetric_fog_energy = 0.0
+
+[node name="AircraftContainer" type="Node3D" parent="." unique_id=1849824591]
+unique_name_in_owner = true
+
+[node name="ScenarioManager" type="Node3D" parent="." unique_id=529138399]
+unique_name_in_owner = true
+
+[node name="SimulationManager" type="Node3D" parent="." unique_id=1532230877]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("5_b8ga1")
+
+[node name="AudioManager" type="Node3D" parent="." unique_id=1481943437]
+unique_name_in_owner = true
+
+[node name="EffectsContainer" type="Node3D" parent="." unique_id=1362915779]
+unique_name_in_owner = true
+
+[node name="SimulatorUI" type="CanvasLayer" parent="." unique_id=1791794393 node_paths=PackedStringArray("simulation_manager")]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("5_ec5pi")
+simulation_manager = NodePath("../SimulationManager")
+main_menu_path = "uid://0rdj8r2isnmm"
+
+[node name="Control" type="Control" parent="SimulatorUI" unique_id=881501083]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="SimulatorUI/Control" unique_id=1913848746]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_unaer")
+
+[node name="MarginContainer" type="MarginContainer" parent="SimulatorUI/Control/PanelContainer" unique_id=439836236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer" unique_id=817375252]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(376, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer" unique_id=1428319205]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1784424704]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6431373, 0.78431374, 0.68235296, 1)
+theme_override_font_sizes/font_size = 24
+text = "CWIS Simulator"
+
+[node name="StatusLabel" type="Label" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1578721226]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Status: Standby"
+
+[node name="TimeLabel" type="Label" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=691072882]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Elapsed: 00:00"
+
+[node name="HSeparator" type="HSeparator" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1758116277]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1315735778]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_owcyk")
+text = "Start Simulation"
+
+[node name="PauseButton" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1492594849]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_xbe3e")
+text = "Pause Simulation"
+
+[node name="ResetButton" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=866396079]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_dmgas")
+text = "Reset Simulation"
+
+[node name="ScenarioHeader" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=813389334]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8ga1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_idmru")
+text = "Scenario Settings"
+
+[node name="ScenarioContent" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1733775869]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObjectsHeader" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1718533078]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8ga1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_idmru")
+text = "Game Objects"
+
+[node name="ObjectsContent" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=984464126]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnvironmentHeader" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1075737592]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8ga1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_idmru")
+text = "Enviroment"
+
+[node name="EnvironmentContent" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2015803188]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CameraHeader" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=57466270]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8ga1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_idmru")
+text = "Camera Settings"
+
+[node name="CameraContent" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1391911343]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AudioHeader" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1701546730]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8ga1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_idmru")
+text = "Audio and Effects"
+
+[node name="AudioContent" type="VBoxContainer" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=125608237]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=147406012]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReturnToMenuButton" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1249007527]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sxfn3")
+text = "Return to Main Menu"
+
+[node name="ExitButton" type="Button" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1177407838]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_krhdg")
+text = "Exit Application"
+
+[node name="ControlsLabel" type="Label" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1926294679]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExitConfirmation" type="ConfirmationDialog" parent="SimulatorUI/Control/PanelContainer/MarginContainer/ScrollContainer" unique_id=1322257750]
+unique_name_in_owner = true
+dialog_text = "Are you sure you want to exit?"
+
+[editable path="CwisTurret"]
+[editable path="Target"]

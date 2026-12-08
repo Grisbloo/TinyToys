@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://byyy5u83qjq4j"]
+
+[ext_resource type="Script" uid="uid://c7e237xxsjnld" path="res://laboratory_sensor.gd" id="1_8sane"]
+[ext_resource type="Script" uid="uid://dkgxvuas3cu87" path="res://lab_engineering_grid.gd" id="1_i3xfn"]
+[ext_resource type="PackedScene" uid="uid://blcloj0lylae6" path="res://ground.tscn" id="1_y1p2e"]
+[ext_resource type="PackedScene" uid="uid://dcurv1oxgdfe6" path="res://target.tscn" id="2_8sane"]
+[ext_resource type="Script" uid="uid://d14p8m2pdr2yv" path="res://lab_target.gd" id="4_p6e84"]
+[ext_resource type="Script" uid="uid://b63w6h538c1gs" path="res://Lab_tracking_debug.gd" id="5_8sane"]
+[ext_resource type="Script" uid="uid://dxsv4rvk724u0" path="res://camera_3d.gd" id="5_i3xfn"]
+[ext_resource type="Script" uid="uid://bkgc660nkdktr" path="res://Lab_preditiction_debug.gd" id="6_543u8"]
+[ext_resource type="Script" uid="uid://2qtlmxcxuft7" path="res://lab_tracking_benchmark.gd" id="9_i3xfn"]
+[ext_resource type="Script" uid="uid://bvk8t07ihp3qd" path="res://lab_forecast_benchmark.gd" id="10_i3xfn"]
+[ext_resource type="Script" uid="uid://fwapxwxipd1w" path="res://tracking_manager.gd" id="10_tngon"]
+[ext_resource type="Script" uid="uid://xm2774t3qf02" path="res://radar_noise_experiment.gd" id="11_elnow"]
+[ext_resource type="Script" uid="uid://vo8rckqa5o20" path="res://lab_filter_batch_benchmark.gd" id="11_i3xfn"]
+[ext_resource type="Script" uid="uid://bt382lloc8bku" path="res://lab_adaptive_sensor_benchmark.gd" id="12_i3xfn"]
+[ext_resource type="PackedScene" uid="uid://30vhhsi0tgo5" path="res://TrackingLabUi.tscn" id="12_vcr5o"]
+[ext_resource type="Script" uid="uid://qbh1qe8gugnl" path="res://lab_sensorhealth_comparison.gd" id="13_i3xfn"]
+[ext_resource type="Script" uid="uid://wdi54jgtvbh4" path="res://EstimationLabUI.gd" id="14_543u8"]
+[ext_resource type="Script" uid="uid://drstv5wf808n5" path="res://lab_historical_trail.gd" id="18_qpt70"]
+
+[sub_resource type="Environment" id="Environment_qtdp2"]
+background_mode = 1
+background_color = Color(0.043137256, 0.078431375, 0.11764706, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7058824, 0.7921569, 0.85490197, 1)
+ambient_light_energy = 0.8
+
+[node name="EstimationLab" type="Node3D" unique_id=480767763]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1746880704]
+environment = SubResource("Environment_qtdp2")
+
+[node name="EngineeringGrid" type="Node3D" parent="." unique_id=198620441]
+script = ExtResource("1_i3xfn")
+minor_grid_color = Color(0.08006071, 0.1410273, 0.1850465, 1)
+major_grid_color = Color(0.078431375, 0.14117648, 0.18431373, 1)
+x_axis_color = Color(0.626896, 0.20604739, 0.30872688, 1)
+y_axis_color = Color(0.18048397, 0.5715782, 0.43756068, 1)
+z_axis_color = Color(0.18446898, 0.4114335, 0.51746005, 1)
+
+[node name="LaboratorySensor" type="Node3D" parent="." unique_id=1228052224 node_paths=PackedStringArray("target")]
+script = ExtResource("1_8sane")
+target = NodePath("../LabTarget")
+
+[node name="Ground" parent="." unique_id=838507877 instance=ExtResource("1_y1p2e")]
+
+[node name="GroundMesh" parent="Ground" index="1" unique_id=553643384]
+visible = false
+
+[node name="LabTarget" parent="." unique_id=1902841927 instance=ExtResource("2_8sane")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.221968, 2.616402, 0)
+script = ExtResource("4_p6e84")
+flight_profile = 4
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2067757541]
+transform = Transform3D(0.7880108, -0.28903556, 0.54359674, 0, 0.88294744, 0.4694715, -0.6156615, -0.36994863, 0.6957721, 35, 30, 45)
+fov = 65.0
+far = 500.0
+script = ExtResource("5_i3xfn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1954327332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 41.62961, 0)
+light_energy = 3.059
+light_indirect_energy = 10.03
+light_volumetric_fog_energy = 0.0
+
+[node name="TrackingManager" type="Node3D" parent="." unique_id=727465858 node_paths=PackedStringArray("radar_sensor", "ground_truth")]
+script = ExtResource("10_tngon")
+radar_sensor = NodePath("../LaboratorySensor")
+ground_truth = NodePath("../LabTarget")
+print_observations = true
+
+[node name="LabTrackingDebug" type="Node3D" parent="." unique_id=189285136 node_paths=PackedStringArray("target", "tracking_manager")]
+script = ExtResource("5_8sane")
+enabled = true
+target = NodePath("../LabTarget")
+tracking_manager = NodePath("../TrackingManager")
+
+[node name="LabPreditictionDebug" type="Node3D" parent="." unique_id=1876892649 node_paths=PackedStringArray("tracking_manager")]
+script = ExtResource("6_543u8")
+enabled = true
+tracking_manager = NodePath("../TrackingManager")
+
+[node name="Benchmarks" type="Node3D" parent="." unique_id=1772949553]
+
+[node name="LabTrackingBenchmark" type="Node3D" parent="Benchmarks" unique_id=1420691892 node_paths=PackedStringArray("target", "radar_sensor")]
+script = ExtResource("9_i3xfn")
+enabled = true
+target = NodePath("../../LabTarget")
+radar_sensor = NodePath("../../LaboratorySensor")
+
+[node name="LabForecastBenchmark" type="Node3D" parent="Benchmarks" unique_id=862474719]
+script = ExtResource("10_i3xfn")
+enabled = true
+
+[node name="LabFilterBatchBenchmark" type="Node3D" parent="Benchmarks" unique_id=400775365]
+script = ExtResource("11_i3xfn")
+
+[node name="LabAdaptiveSensorBenchmark" type="Node3D" parent="Benchmarks" unique_id=1791175650]
+script = ExtResource("12_i3xfn")
+
+[node name="LabSensorhealthComparison" type="Node3D" parent="Benchmarks" unique_id=1388772705]
+script = ExtResource("13_i3xfn")
+
+[node name="RadarNoiseExperiment" type="Node3D" parent="." unique_id=1218816116 node_paths=PackedStringArray("radar_sensor", "tracking_manager")]
+script = ExtResource("11_elnow")
+enabled = true
+run_on_start = false
+radar_sensor = NodePath("../LaboratorySensor")
+tracking_manager = NodePath("../TrackingManager")
+
+[node name="EstimationLabUI" parent="." unique_id=941233577 node_paths=PackedStringArray("radar_sensor", "tracking_manager", "target", "tracking_debug", "prediction_debug") instance=ExtResource("12_vcr5o")]
+script = ExtResource("14_543u8")
+radar_sensor = NodePath("../LaboratorySensor")
+tracking_manager = NodePath("../TrackingManager")
+target = NodePath("../LabTarget")
+tracking_debug = NodePath("../LabTrackingDebug")
+prediction_debug = NodePath("../LabPreditictionDebug")
+
+[node name="BenchmarkDropdown" parent="EstimationLabUI/MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" parent_id_path=PackedInt32Array(941233577, 795803295) index="0" unique_id=914078675]
+popup/item_1/text = "Scalar Forecast Comparison"
+
+[node name="AdvancedSettings" parent="EstimationLabUI" index="3" unique_id=503735933 node_paths=PackedStringArray("benchmark_controller", "benchmark_dropdown", "advanced_content")]
+benchmark_controller = NodePath("../BenchmarkController")
+benchmark_dropdown = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkDropdown")
+advanced_content = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/AdvancedContent")
+
+[node name="BenchmarkController" parent="EstimationLabUI" index="5" unique_id=1922848806 node_paths=PackedStringArray("tracking_benchmark", "radar_noise_experiment", "forecast_benchmark", "filter_batch_benchmark", "sensor_health_comparison", "adaptive_sensor_benchmark")]
+tracking_benchmark = NodePath("../../Benchmarks/LabTrackingBenchmark")
+radar_noise_experiment = NodePath("../../RadarNoiseExperiment")
+forecast_benchmark = NodePath("../../Benchmarks/LabForecastBenchmark")
+filter_batch_benchmark = NodePath("../../Benchmarks/LabFilterBatchBenchmark")
+sensor_health_comparison = NodePath("../../Benchmarks/LabSensorhealthComparison")
+adaptive_sensor_benchmark = NodePath("../../Benchmarks/LabAdaptiveSensorBenchmark")
+
+[node name="DashboardController" parent="EstimationLabUI" index="6" unique_id=1026253810 node_paths=PackedStringArray("tracking_manager")]
+tracking_manager = NodePath("../../TrackingManager")
+
+[node name="ViewportController" parent="EstimationLabUI" index="7" unique_id=994193548 node_paths=PackedStringArray("source_camera")]
+source_camera = NodePath("../../Camera3D")
+
+[node name="StatusBarController" parent="EstimationLabUI" index="10" unique_id=1251365476 node_paths=PackedStringArray("tracking_manager")]
+tracking_manager = NodePath("../../TrackingManager")
+
+[node name="HistoricalTrail" type="Node3D" parent="." unique_id=711110931 node_paths=PackedStringArray("source")]
+unique_name_in_owner = true
+script = ExtResource("18_qpt70")
+source = NodePath("../LabTarget")
+max_points = 100
+
+[editable path="Ground"]
+[editable path="LabTarget"]
+[editable path="EstimationLabUI"]

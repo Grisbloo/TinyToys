@@ -1,0 +1,774 @@
+[gd_scene format=3 uid="uid://30vhhsi0tgo5"]
+
+[ext_resource type="Script" uid="uid://b24bwgi4y206p" path="res://TrackingLabUI.gd" id="1_gflnf"]
+[ext_resource type="Script" uid="uid://cqm5k4kgby0lh" path="res://return_to_menu.gd" id="2_chc1y"]
+[ext_resource type="Script" uid="uid://bvwpdqwt1ed03" path="res://Application_Controls.gd" id="2_hn7ul"]
+[ext_resource type="Script" uid="uid://co2tja8nu5cn4" path="res://lab_line_graph.gd" id="3_22hly"]
+[ext_resource type="Script" uid="uid://ch6fslgjxws67" path="res://advanced_settings.gd" id="3_h3m7q"]
+[ext_resource type="Script" uid="uid://dflh0r0jb44vu" path="res://lab_visualization_legend.gd" id="3_ngf56"]
+[ext_resource type="Script" uid="uid://clmt4xy574lp7" path="res://benchmark_controller.gd" id="3_whkn0"]
+[ext_resource type="Script" uid="uid://bffxctnbj21ry" path="res://results_display.gd" id="4_chc1y"]
+[ext_resource type="Script" uid="uid://u4fb33i807c4" path="res://lab_history_plot.gd" id="4_xg7tw"]
+[ext_resource type="Script" uid="uid://b24yhu2v43366" path="res://lab_bar_graph.gd" id="6_ejegb"]
+[ext_resource type="Script" uid="uid://reyqajuv8ki1" path="res://lab_dashboard_controller.gd" id="8_sp8ja"]
+[ext_resource type="Script" uid="uid://bgk0td177dsmf" path="res://lab_viewport_controller.gd" id="9_n0l4l"]
+[ext_resource type="Script" uid="uid://1enb680otr24" path="res://lab_benchmark_chart_controller.gd" id="12_c04ru"]
+[ext_resource type="Script" uid="uid://dfljtlpxc50fs" path="res://lab_history_controller.gd" id="14_ejegb"]
+[ext_resource type="Script" uid="uid://bgejwxp806ho" path="res://lab_status_bar.gd" id="15_jyvmc"]
+[ext_resource type="Script" uid="uid://r0x46d8m060l" path="res://lab_guided_demo.gd" id="16_4esgt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3s2yw"]
+bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtdp2"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chc1y"]
+bg_color = Color(0.10980392, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22hly"]
+bg_color = Color(0.20392157, 0.28627452, 0.36862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sp8ja"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0l4l"]
+bg_color = Color(0.15686275, 0.36078432, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngf56"]
+bg_color = Color(0.10980392, 0.2509804, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gkvy"]
+bg_color = Color(0.21568628, 0.49019608, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c04ru"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xg7tw"]
+bg_color = Color(0.28627452, 0.14901961, 0.14901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejegb"]
+bg_color = Color(0.5294118, 0.2784314, 0.2784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyvmc"]
+bg_color = Color(0.16078432, 0.23137255, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4esgt"]
+bg_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5c27"]
+bg_color = Color(0.39607844, 0.21568628, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86ctg"]
+bg_color = Color(0.28627452, 0.14901961, 0.14901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tot10"]
+bg_color = Color(0.5294118, 0.2784314, 0.2784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qbh"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocq3v"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+
+[node name="TrackingLabUI" type="CanvasLayer" unique_id=941233577]
+script = ExtResource("1_gflnf")
+
+[node name="DashboardBackground" type="ColorRect" parent="." unique_id=2369206]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.09803922, 0.13725491, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=759906351]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="MainLayout" unique_id=917281565]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ApplicationTitle" type="Label" parent="MainLayout/TopBar" unique_id=1963095109]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+theme_override_font_sizes/font_size = 22
+text = "ESTIMATION LABORATORY"
+
+[node name="ApplicationSubtitle" type="Label" parent="MainLayout/TopBar" unique_id=659894874]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Synthetic Sensor Research & Analysis"
+
+[node name="DemoButton" type="Button" parent="MainLayout/TopBar" unique_id=1960465904]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_3s2yw")
+text = "Guided Demonstration"
+
+[node name="StopDemoButton" type="Button" parent="MainLayout/TopBar" unique_id=535072395]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Stop Demo"
+
+[node name="Workspace" type="HBoxContainer" parent="MainLayout" unique_id=673872315]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="SideBar" type="PanelContainer" parent="MainLayout/Workspace" unique_id=248323355]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 0)
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtdp2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/Workspace/SideBar" unique_id=846301562]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout/Workspace/SideBar/MarginContainer" unique_id=86436579]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer" unique_id=1023542028]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1235408685]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+theme_override_font_sizes/font_size = 24
+text = "TRACKING LABORATORY"
+horizontal_alignment = 1
+
+[node name="RadarHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1327281969]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+button_pressed = true
+text = "Radar & Estimation"
+alignment = 0
+
+[node name="RadarContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=268753689]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EstimatorLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/RadarContent" unique_id=75259167]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Tracking estimator:"
+
+[node name="EstimatorDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/RadarContent" unique_id=121591927]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 6
+popup/item_0/text = "Perfect"
+popup/item_0/id = 0
+popup/item_1/text = "Raw Radar"
+popup/item_1/id = 1
+popup/item_2/text = "Alpha"
+popup/item_2/id = 2
+popup/item_3/text = "Alpha-Beta"
+popup/item_3/id = 3
+popup/item_4/text = "Alpha-Beta-Gamma"
+popup/item_4/id = 4
+popup/item_5/text = "Adaptive"
+popup/item_5/id = 5
+
+[node name="NoseLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/RadarContent" unique_id=1689109751]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Noise:"
+
+[node name="NoiseValue" type="SpinBox" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/RadarContent" unique_id=210339406]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.1
+
+[node name="TargetHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=731728688]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+text = "Target Configuration
+"
+alignment = 0
+
+[node name="TargetContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=962548945]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TargetTypeLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/TargetContent" unique_id=433103735]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TargetType"
+
+[node name="TargetTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/TargetContent" unique_id=283803335]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Pratice Drone"
+popup/item_0/id = 0
+popup/item_1/text = "Fast Target"
+popup/item_1/id = 1
+popup/item_2/text = "Heavy Target"
+popup/item_2/id = 2
+
+[node name="ThreatToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/TargetContent" unique_id=680133258]
+unique_name_in_owner = true
+layout_mode = 2
+text = "is Threat"
+
+[node name="FlightProfileLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/TargetContent" unique_id=1480042653]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FlightProfileDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/TargetContent" unique_id=1721808631]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 5
+popup/item_0/text = "Constant Velocity"
+popup/item_0/id = 0
+popup/item_1/text = "Sinusoidal"
+popup/item_1/id = 1
+popup/item_2/text = "Random Acceleration"
+popup/item_2/id = 2
+popup/item_3/text = "Chaotic"
+popup/item_3/id = 3
+popup/item_4/text = "Orbit"
+popup/item_4/id = 4
+
+[node name="IdentificationHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1720685662]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+text = "Identification"
+alignment = 0
+
+[node name="IdentificationContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=986298678]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AffiliationLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/IdentificationContent" unique_id=715070276]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Affiliation"
+
+[node name="AffiliationDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/IdentificationContent" unique_id=1736070406]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Hostile"
+popup/item_0/id = 0
+popup/item_1/text = "Neutral"
+popup/item_1/id = 1
+popup/item_2/text = "Friendly"
+popup/item_2/id = 2
+
+[node name="IFFToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/IdentificationContent" unique_id=1867003574]
+unique_name_in_owner = true
+layout_mode = 2
+text = "IFF Enabled"
+
+[node name="DebugHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2025531690]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+text = "Visual Debugging"
+alignment = 0
+
+[node name="DebugContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2120023280]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DebugToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=1567313495]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Diagnostics"
+
+[node name="TrackingDebugToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=558889648]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TrackingDebugToggle"
+
+[node name="PredictionDebugToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=1521407661]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Prediction Debug"
+
+[node name="PredicitionMarkerToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=1617485784]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Predicition Marker"
+
+[node name="PrintObservationsToggle" type="CheckButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DebugContent" unique_id=1995974359]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Print Observations"
+
+[node name="BenchmarkHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1035453835]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+text = "Benchmarks & Experiments"
+alignment = 0
+
+[node name="BenchmarkContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=795803295]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BenchmarkDropdown" type="OptionButton" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=914078675]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 6
+popup/item_0/text = "Tracking Benchmark"
+popup/item_0/id = 0
+popup/item_1/text = "Forecast Benchmark"
+popup/item_1/id = 1
+popup/item_2/text = "Filter Batch Benchmark"
+popup/item_2/id = 2
+popup/item_3/text = "Adaptive Sensor Benchmark"
+popup/item_3/id = 3
+popup/item_4/text = "Sensor Health Comparison"
+popup/item_4/id = 4
+popup/item_5/text = "Radar Noise Experiment"
+popup/item_5/id = 5
+
+[node name="BenchmarkDescriptionLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=1747910800]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+autowrap_mode = 3
+
+[node name="RunBenchmarkButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=561680505]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_n0l4l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ngf56")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5gkvy")
+text = "Run Selected Benchmark"
+
+[node name="StopBenchmarkButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=1038088504]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_c04ru")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xg7tw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ejegb")
+text = "Stop Selected Benchmark"
+
+[node name="BenchmarkStatus" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=1255011428]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.92941177, 0.96862745, 1)
+
+[node name="BenchmarlProgressBar" type="ProgressBar" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=944308333]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jyvmc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4esgt")
+
+[node name="OpenResultsButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=1612776666]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open Results Folder"
+
+[node name="AdvancedHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=745997411]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Advanced Settings"
+
+[node name="AdvancedContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=2101128312]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResultsHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=382323920]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Experiment Results"
+
+[node name="ResultsContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent" unique_id=1073381033]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResultsLabel" type="RichTextLabel" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/ResultsContent" unique_id=771508084]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="DiagnosticsHeader" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1335200116]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_chc1y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22hly")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sp8ja")
+toggle_mode = true
+button_pressed = true
+text = "Live Diagnostics"
+alignment = 0
+
+[node name="DiagnosticsContent" type="VBoxContainer" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=36602305]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ActiveEstimatorLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=1797989229]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SensorHealthLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=1432962751]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InnovationEMALabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=229513487]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FilterSwitchCountLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=875379547]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="IFFResponseLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=1357994186]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObservationCountLabel" type="Label" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/DiagnosticsContent" unique_id=437823546]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=856106828]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReturnToMenuButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1808301969]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Return to Main Menu"
+script = ExtResource("2_chc1y")
+main_menu_path = "uid://0rdj8r2isnmm"
+
+[node name="ExitButton" type="Button" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=825321968]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_j5c27")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_86ctg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tot10")
+text = "Exit Application"
+
+[node name="ExitConfirmation" type="ConfirmationDialog" parent="MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1534586568]
+unique_name_in_owner = true
+dialog_text = "Are you sure you want to exit?"
+
+[node name="Dashboard" type="VBoxContainer" parent="MainLayout/Workspace" unique_id=2037089534]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ObservationRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=442385699]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 6
+
+[node name="VisualizationPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow" unique_id=1003413274]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.8
+theme_override_styles/panel = SubResource("StyleBoxFlat_13qbh")
+
+[node name="VisualizationLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel" unique_id=1807081252]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VisualizationTitle" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=1682256698]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+
+[node name="Visualization Legend" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=277766647]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_ngf56")
+
+[node name="3DObservationViewport" type="SubViewportContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout" unique_id=1713482337]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="ObservationViewport" type="SubViewport" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport" unique_id=768693553]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(795, 349)
+render_target_update_mode = 4
+
+[node name="ObservationCamera" type="Camera3D" parent="MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport" unique_id=688058864]
+unique_name_in_owner = true
+current = true
+far = 1000.0
+
+[node name="HistoryPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow" unique_id=1409900307]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ocq3v")
+
+[node name="HistoryLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel" unique_id=454605555]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HistoryTitle" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=922230773]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Synthetic Trajectory Demonstration — X/Z"
+
+[node name="HistoryPlot" type="Control" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=1913433578]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 200)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("4_xg7tw")
+max_points = 50
+
+[node name="HistoryControls" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=801088400]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FreezeHistory" type="CheckButton" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls" unique_id=297319347]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Freeze"
+
+[node name="ClearHistory" type="Button" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls" unique_id=1307150378]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="DemoNoiseRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=403177350]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DemoNoiseLabel" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoNoiseRow" unique_id=914594429]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Demo Noise"
+
+[node name="DemoNoiseValue" type="SpinBox" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoNoiseRow" unique_id=1246074298]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="DemoSmoothingRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=749344152]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DemoSmoothingLabel" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoSmoothingRow" unique_id=824196341]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Smoothing"
+
+[node name="DemoSmoothingValue" type="SpinBox" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoSmoothingRow" unique_id=2048570138]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.01
+max_value = 1.0
+step = 0.05
+value = 0.51
+
+[node name="DemoExplaination" type="Label" parent="MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout" unique_id=1090065931]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="AnalyticsRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=260519854]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="LiveErrorGraph" type="Control" parent="MainLayout/Workspace/Dashboard/AnalyticsRow" unique_id=186555645]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_22hly")
+graph_title = "Estimation Error Over Time"
+y_axis_label = "Error (world units)"
+max_samples = 100
+
+[node name="BenchmarkChart" type="Control" parent="MainLayout/Workspace/Dashboard/AnalyticsRow" unique_id=1726817893]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("6_ejegb")
+
+[node name="ResultsSummary" type="RichTextLabel" parent="MainLayout/Workspace/Dashboard/AnalyticsRow" unique_id=319535962]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SensorHealthGraph" type="Control" parent="MainLayout/Workspace/Dashboard" unique_id=544488829]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_22hly")
+graph_title = "Sensor Health / Innovation"
+y_axis_label = "Innovation EMA"
+
+[node name="StatusBar" type="HBoxContainer" parent="MainLayout" unique_id=1210976864]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ApplicationStatus" type="Label" parent="MainLayout/StatusBar" unique_id=1199921102]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "System Ready"
+
+[node name="ControlsReminder" type="Label" parent="MainLayout/StatusBar" unique_id=715346400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "WASD: Move · ALT: Cursor · ESC: Unlock · X: GUI"
+
+[node name="ApplicationController" type="Node" parent="." unique_id=1102374914 node_paths=PackedStringArray("open_results_button", "exit_button", "exit_confirmation", "benchmark_dropdown", "description_label")]
+unique_name_in_owner = true
+script = ExtResource("2_hn7ul")
+open_results_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/OpenResultsButton")
+exit_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/ExitButton")
+exit_confirmation = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/ExitConfirmation")
+benchmark_dropdown = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkDropdown")
+description_label = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkDescriptionLabel")
+
+[node name="AdvancedSettings" type="Node" parent="." unique_id=503735933]
+unique_name_in_owner = true
+script = ExtResource("3_h3m7q")
+
+[node name="ResultsController" type="Node" parent="." unique_id=148286417 node_paths=PackedStringArray("benchmark_controller", "results_label")]
+unique_name_in_owner = true
+script = ExtResource("4_chc1y")
+benchmark_controller = NodePath("../BenchmarkController")
+results_label = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/ResultsContent/ResultsLabel")
+
+[node name="BenchmarkController" type="Node3D" parent="." unique_id=1922848806 node_paths=PackedStringArray("benchmark_dropdown", "run_button", "stop_button", "status_label", "progress_bar", "noise_value")]
+unique_name_in_owner = true
+script = ExtResource("3_whkn0")
+benchmark_dropdown = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkDropdown")
+run_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/RunBenchmarkButton")
+stop_button = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/StopBenchmarkButton")
+status_label = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarkStatus")
+progress_bar = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/BenchmarkContent/BenchmarlProgressBar")
+noise_value = NodePath("../MainLayout/Workspace/SideBar/MarginContainer/ScrollContainer/VBoxContainer/RadarContent/NoiseValue")
+
+[node name="DashboardController" type="Node" parent="." unique_id=1026253810 node_paths=PackedStringArray("sensor_health_graph")]
+unique_name_in_owner = true
+script = ExtResource("8_sp8ja")
+sensor_health_graph = NodePath("../MainLayout/Workspace/Dashboard/SensorHealthGraph")
+
+[node name="ViewportController" type="Node" parent="." unique_id=994193548 node_paths=PackedStringArray("observation_viewport", "observation_camera")]
+unique_name_in_owner = true
+script = ExtResource("9_n0l4l")
+observation_viewport = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport")
+observation_camera = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport/ObservationCamera")
+
+[node name="BenchmarkChartController" type="Node" parent="." unique_id=366539415 node_paths=PackedStringArray("benchmark_controller", "benchmark_chart", "results_summary")]
+unique_name_in_owner = true
+script = ExtResource("12_c04ru")
+benchmark_controller = NodePath("../BenchmarkController")
+benchmark_chart = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/BenchmarkChart")
+results_summary = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/ResultsSummary")
+
+[node name="HistoryController" type="Node" parent="." unique_id=1731398404 node_paths=PackedStringArray("history_plot", "freeze_button", "clear_button", "error_graph", "noise_control", "smoothing_control")]
+unique_name_in_owner = true
+script = ExtResource("14_ejegb")
+history_plot = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryPlot")
+freeze_button = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls/FreezeHistory")
+clear_button = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/HistoryControls/ClearHistory")
+error_graph = NodePath("../MainLayout/Workspace/Dashboard/AnalyticsRow/LiveErrorGraph")
+noise_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoNoiseRow/DemoNoiseValue")
+smoothing_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoSmoothingRow/DemoSmoothingValue")
+
+[node name="StatusBarController" type="Node" parent="." unique_id=1251365476 node_paths=PackedStringArray("application_status", "benchmark_controller")]
+unique_name_in_owner = true
+script = ExtResource("15_jyvmc")
+application_status = NodePath("../MainLayout/StatusBar/ApplicationStatus")
+benchmark_controller = NodePath("../BenchmarkController")
+
+[node name="GuidedDemoController" type="Node" parent="." unique_id=1478318411 node_paths=PackedStringArray("start_button", "stop_button", "explanation_label", "noise_control", "smoothing_control")]
+unique_name_in_owner = true
+script = ExtResource("16_4esgt")
+start_button = NodePath("../MainLayout/TopBar/DemoButton")
+stop_button = NodePath("../MainLayout/TopBar/StopDemoButton")
+explanation_label = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoExplaination")
+noise_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoNoiseRow/DemoNoiseValue")
+smoothing_control = NodePath("../MainLayout/Workspace/Dashboard/ObservationRow/HistoryPanel/HistoryLayout/DemoSmoothingRow/DemoSmoothingValue")

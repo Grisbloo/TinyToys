@@ -4,11 +4,15 @@ class_name TrackingManager
 enum EstimatorMode {
 	ALPHA_BETA,
 	ALPHA_BETA_GAMMA,
-	ADAPTIVE
+	ADAPTIVE,
+	PERFECT,
+	RAW_RADAR,
+	ALPHA
 }
 
 @export_group("References")
 @export var radar_sensor: Node
+@export var ground_truth: Node3D
 
 @export_group("Tracking")
 @export var enabled: bool = true
@@ -36,6 +40,7 @@ var confirm_recovery: int = 3
 @export var print_observations: bool = false
 
 var latest_measurement: Vector3 = Vector3.ZERO
+var alpha_position: Vector3 = Vector3.ZERO
 var latest_iff: String = "UNKNOWN"
 
 var has_observation: bool = false
@@ -182,6 +187,10 @@ func _on_observation_received(
 	if not enabled:
 		return
 
+	if not has_observation:
+		alpha_position = measured_position
+	else:
+		alpha_position = alpha_position.lerp(measured_position, alpha)
 	latest_measurement = measured_position
 	latest_iff = identification
 
@@ -248,10 +257,16 @@ func _on_observation_received(
 
 
 func get_estimated_position() -> Vector3:
+	if estimator_mode == EstimatorMode.PERFECT and is_instance_valid(ground_truth):
+		return ground_truth.global_position
 	if not has_observation:
 		return Vector3.ZERO
 
 	match estimator_mode:
+		EstimatorMode.PERFECT, EstimatorMode.RAW_RADAR:
+			return latest_measurement
+		EstimatorMode.ALPHA:
+			return alpha_position
 		EstimatorMode.ALPHA_BETA:
 			return ab_filter.position
 
@@ -268,6 +283,9 @@ func get_estimated_position() -> Vector3:
 
 
 func get_predicted_position(horizon: float) -> Vector3:
+	# Reference and smoothing-only modes have no motion forecast.
+	if estimator_mode in [EstimatorMode.PERFECT, EstimatorMode.RAW_RADAR, EstimatorMode.ALPHA]:
+		return get_estimated_position()
 	if not has_observation:
 		return Vector3.ZERO
 

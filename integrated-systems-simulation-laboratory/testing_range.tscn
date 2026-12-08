@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b2cree20feq3e" path="res://sensorhealth_comparison.gd" id="11_d7e2r"]
 [ext_resource type="Script" uid="uid://fwapxwxipd1w" path="res://tracking_manager.gd" id="12_e2aon"]
 [ext_resource type="Script" uid="uid://xm2774t3qf02" path="res://radar_noise_experiment.gd" id="12_xtx5t"]
+[ext_resource type="PackedScene" uid="uid://30vhhsi0tgo5" path="res://TrackingLabUi.tscn" id="13_xtx5t"]
 
 [node name="TestingRange" type="Node3D" unique_id=536056202]
 
@@ -20,8 +21,8 @@
 [node name="CwisTurret" parent="." unique_id=2117633113 node_paths=PackedStringArray("target") instance=ExtResource("1_1olk0")]
 target = NodePath("../Target")
 tracking_mode = 4
-prediction_enabled = false
 show_prediction_marker = true
+firing_enabled = true
 
 [node name="Target" parent="." unique_id=1902841927 instance=ExtResource("2_celxc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.221968, 2.616402, 0)
@@ -37,12 +38,14 @@ light_energy = 3.059
 light_indirect_energy = 10.03
 light_volumetric_fog_energy = 0.0
 
-[node name="PreditictionDebug" type="Node3D" parent="." unique_id=1082963474 node_paths=PackedStringArray("turret")]
+[node name="PreditictionDebug" type="Node3D" parent="." unique_id=1082963474 node_paths=PackedStringArray("tracking_manager")]
 script = ExtResource("5_2p5yp")
-turret = NodePath("../CwisTurret")
+enabled = true
+tracking_manager = NodePath("../TrackingManager")
 
 [node name="TrackingDebug" type="Node3D" parent="." unique_id=198326857 node_paths=PackedStringArray("target", "turret")]
 script = ExtResource("5_44kai")
+enabled = true
 target = NodePath("../Target")
 turret = NodePath("../CwisTurret")
 
@@ -81,6 +84,13 @@ script = ExtResource("12_xtx5t")
 enabled = true
 radar_sensor = NodePath("../CwisTurret/RadarSensor")
 tracking_manager = NodePath("../TrackingManager")
+
+[node name="TrackingLabUI" parent="." unique_id=941233577 node_paths=PackedStringArray("radar_sensor", "tracking_manager", "target", "tracking_debug", "prediction_debug") instance=ExtResource("13_xtx5t")]
+radar_sensor = NodePath("../CwisTurret/RadarSensor")
+tracking_manager = NodePath("../TrackingManager")
+target = NodePath("../Target")
+tracking_debug = NodePath("../TrackingDebug")
+prediction_debug = NodePath("../PreditictionDebug")
 
 [editable path="CwisTurret"]
 [editable path="Target"]

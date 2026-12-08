@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c0qm3ykp1mend"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8tpa3"]
+size = Vector3(1.3001404, 7.25766, 1.3383942)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qtdp2"]
+size = Vector3(1.8348064, 0.262434, 0.63352966)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bsdb2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_08w04"]
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qtdp2"]
+top_radius = 1.109375
+bottom_radius = 1.109375
+height = 5.8970947
+
+[sub_resource type="BoxMesh" id="BoxMesh_qtdp2"]
+size = Vector3(1, 1.0444336, 1.0672607)
+
+[node name="StreetLight" type="StaticBody3D" unique_id=89783393]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1836353448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004257202, 3.12883, -0.02066803)
+shape = SubResource("BoxShape3D_8tpa3")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=989905412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72158366, 6.631514, -0.0062179565)
+shape = SubResource("BoxShape3D_qtdp2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=969815509]
+transform = Transform3D(1.2899752, 0.008414918, 0, -0.010752742, 1.0095131, 0, 0, 0, 1.3408958, -0.013056092, 0.00085401535, 0)
+mesh = SubResource("BoxMesh_bsdb2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1604669701]
+transform = Transform3D(1.2450447, 0.0029752846, 0, -0.010378219, 0.35693625, 0, 0, 0, 1.2732599, -0.008757763, 0.51651216, 0)
+mesh = SubResource("SphereMesh_08w04")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=479681446]
+transform = Transform3D(0.2311713, 0.00833533, 0, -0.0019269559, 0.99996525, 0, 0, 0, 0.22623363, 0.017965363, 3.722407, 0)
+mesh = SubResource("CylinderMesh_qtdp2")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=64623269]
+transform = Transform3D(-0.00047938392, 1.7405809, 0, -0.23082325, -0.00361492, 0, 0, 0, 0.5235257, 0.71405226, 6.6252046, 0.017606365)
+mesh = SubResource("BoxMesh_qtdp2")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=291146584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2494206, 6.4312053, 0)

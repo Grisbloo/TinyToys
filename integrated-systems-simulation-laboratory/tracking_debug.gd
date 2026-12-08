@@ -13,14 +13,11 @@ var estimate_marker: MeshInstance3D
 
 
 func _ready() -> void:
-	if not enabled:
-		visible = false
-		set_physics_process(false)
-		set_process(false)
-		return
 	actual_marker = create_marker(Color.GREEN)
 	radar_marker = create_marker(Color.ORANGE)
 	estimate_marker = create_marker(Color.DODGER_BLUE)
+	
+	set_debug_enabled(enabled)
 
 
 func create_marker(color: Color) -> MeshInstance3D:
@@ -63,6 +60,10 @@ func _process(_delta: float) -> void:
 		estimate_marker.global_position = (turret.get_estimated_position())
 	print_tracking_error(_delta)
 
+func set_debug_enabled(state: bool) -> void:
+	enabled = state
+	visible = state
+	set_process(state)
 
 var error_timer: float = 0.0
 
