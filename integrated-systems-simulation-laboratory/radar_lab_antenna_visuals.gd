@@ -7,8 +7,6 @@ enum Architecture {
 	AESA
 }
 
-@export var decorative_rotation_speed: float = 30.0
-
 @export_group("Ground Station")
 @export var mechanical_assembly: Node3D
 @export var pesa_assembly: Node3D
@@ -76,21 +74,18 @@ func set_architecture(architecture: int) -> void:
 			nose_material.albedo_color = aesa_color
 			update_direction_color(aesa_color)
 			
-func set_demonstration_time(time: float) -> void:
-	if not is_instance_valid(mechanical_assembly):
-		return
-
-	var angle: float = deg_to_rad(
-		decorative_rotation_speed * time
-	)
-
-	mechanical_assembly.rotation.y = angle
+## Points the dish and beam cone where the sensor model is looking.
+## Electronic arrays stay fixed; only their beam moves.
+func set_beam(azimuth_deg: float, elevation_deg: float) -> void:
+	var yaw: float = -deg_to_rad(azimuth_deg)
 
 	if current_architecture == Architecture.MECHANICAL:
-		if is_instance_valid(ground_visualization_origin):
-			ground_visualization_origin.rotation.y = angle
-	animate_electronic_visuals(time)
-		
+		mechanical_assembly.rotation.y = yaw
+
+	for origin in [ground_visualization_origin, airborne_visualization_origin]:
+		if is_instance_valid(origin):
+			origin.rotation = Vector3(deg_to_rad(elevation_deg), yaw, 0.0)
+
 func set_direction_visuals_enabled(enabled: bool) -> void:
 	if is_instance_valid(ground_direction_visual):
 		ground_direction_visual.visible = enabled
@@ -137,18 +132,3 @@ func reset_visualization_origins() -> void:
 
 	if is_instance_valid(airborne_visualization_origin):
 		airborne_visualization_origin.rotation = Vector3.ZERO
-
-func animate_electronic_visuals(time: float) -> void:
-	if current_architecture == Architecture.MECHANICAL:
-		return
-
-	var opacity: float = lerpf(
-		0.06,
-		0.22,
-		(sin(time * 2.0) + 1.0) * 0.5
-	)
-
-	for material in direction_materials:
-		var color: Color = material.albedo_color
-		color.a = opacity
-		material.albedo_color = color

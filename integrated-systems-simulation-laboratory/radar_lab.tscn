@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b35wnkh3t75hc" path="res://radar_lab_antenna_visuals.gd" id="4_m08w0"]
 [ext_resource type="Script" uid="uid://70jq4tecog0h" path="res://radar_lab_array_visual.gd" id="4_n41kb"]
 [ext_resource type="Script" uid="uid://d3rfqpfxua5l4" path="res://RadarLabController.gd" id="8_n41kb"]
+[ext_resource type="Script" uid="uid://dxdg5w5m0okku" path="res://radar_lab_sensor.gd" id="10_nuuss"]
 
 [sub_resource type="Environment" id="Environment_qtdp2"]
 background_mode = 1
@@ -235,12 +236,15 @@ unique_name_in_owner = true
 
 [node name="ObservationObject" parent="ObservationObjects" unique_id=456302123 instance=ExtResource("4_ddlii")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+animation_speed = 0.12
 vertical_extent = 0.0
+rcs_m2 = 5.0
 
 [node name="ObservationObject2" parent="ObservationObjects" unique_id=1543335292 instance=ExtResource("4_ddlii")]
 unique_name_in_owner = true
 movement_profile = 2
-animation_speed = 0.3
+animation_speed = 0.08
 horizontal_extent = 8.0
 vertical_extent = 0.0
 phase_offset = 1.0
@@ -248,17 +252,19 @@ phase_offset = 1.0
 [node name="ObservationObject3" parent="ObservationObjects" unique_id=2018620817 instance=ExtResource("4_ddlii")]
 unique_name_in_owner = true
 movement_profile = 4
-animation_speed = 0.7
+animation_speed = 0.15
 horizontal_extent = 6.0
 vertical_extent = 3.0
 phase_offset = 2.0
+rcs_m2 = 0.5
 
-[node name="RadarLabUI" parent="." unique_id=2141131004 node_paths=PackedStringArray("observer_platform", "antenna_controller", "engineering_grid", "observation_objects", "radar_controller", "radar_environment") instance=ExtResource("3_ddlii")]
+[node name="RadarLabUI" parent="." unique_id=2141131004 node_paths=PackedStringArray("observer_platform", "antenna_controller", "engineering_grid", "observation_objects", "radar_controller", "radar_sensor", "radar_environment") instance=ExtResource("3_ddlii")]
 observer_platform = NodePath("../Observerplatform")
 antenna_controller = NodePath("../Observerplatform/AntennaController")
 engineering_grid = NodePath("../EngineeringGrid")
 observation_objects = NodePath("../ObservationObjects")
 radar_controller = NodePath("../RadarLabController")
+radar_sensor = NodePath("../RadarSensor")
 radar_environment = NodePath("../EnviromentalVisual")
 
 [node name="ViewportController" parent="RadarLabUI" index="3" unique_id=1070262162 node_paths=PackedStringArray("source_camera")]
@@ -271,5 +277,13 @@ camera = NodePath("../../Camera3D")
 script = ExtResource("8_n41kb")
 observer_platform = NodePath("../Observerplatform")
 antenna_controller = NodePath("../Observerplatform/AntennaController")
+
+[node name="RadarSensor" type="Node" parent="." unique_id=1900000004 node_paths=PackedStringArray("radar_controller", "observer_platform", "antenna_controller", "observation_objects", "radar_environment")]
+script = ExtResource("10_nuuss")
+radar_controller = NodePath("../RadarLabController")
+observer_platform = NodePath("../Observerplatform")
+antenna_controller = NodePath("../Observerplatform/AntennaController")
+observation_objects = NodePath("../ObservationObjects")
+radar_environment = NodePath("../EnviromentalVisual")
 
 [editable path="RadarLabUI"]

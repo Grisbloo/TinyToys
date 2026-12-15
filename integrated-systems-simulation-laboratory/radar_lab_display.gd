@@ -13,22 +13,14 @@ enum DisplayType {
 @export var accent_color: Color = Color("#6FB9DD")
 @export var text_color: Color = Color("#8FA9BD")
 
-@export_group("Display Animation")
-@export var sweep_color: Color = Color("#43C65B")
-@export var animation_enabled: bool = true
-@export var decorative_rotation_speed: float = 30.0
-
-@export_group("Demonstration Contacts")
+@export_group("Contacts")
 @export var contact_color: Color = Color("#43C65B")
+@export var truth_color: Color = Color(1.0, 0.8, 0.3, 0.45)
 @export var contact_radius: float = 3.0
-var inspected_contact_index: int = 0
-var contact_inspection_enabled: bool = false
-var scene_contacts: Array[Vector2] = []
-var scene_visualization_enabled: bool = false
 
-var demonstration_contacts: Array[Vector2] = []
-
-var display_animation_time: float = 0.0
+var sensor: RadarSensor
+var show_ground_truth: bool = false
+var sweep_color: Color = Color("#43C65B")
 var architecture_name: String = "Mechanical"
 var platform_name: String = "Ground Station"
 
@@ -45,11 +37,23 @@ func set_display_type(value: int) -> void:
 	queue_redraw()
 
 
+func set_sensor(value: RadarSensor) -> void:
+	sensor = value
+
+
+func _process(_delta: float) -> void:
+	if is_visible_in_tree():
+		queue_redraw()
+
+
 func _draw() -> void:
 	draw_rect(
 		Rect2(Vector2.ZERO, size),
 		background_color
 	)
+
+	if not is_instance_valid(sensor):
+		return
 
 	match display_type:
 		DisplayType.PPI:
@@ -98,23 +102,35 @@ func draw_ppi() -> void:
 	)
 
 	draw_circle(center, 3.0, accent_color)
-	draw_decorative_sweep(center, radius)
 	draw_ppi_labels(center, radius)
-	
-	var contacts: Array[Vector2] = demonstration_contacts
+	var scale: float = radius / sensor.max_range
 
-	if scene_visualization_enabled:
-		contacts = scene_contacts
+	if sensor.is_sector_limited():
+		for side in [-1.0, 1.0]:
+			var edge: float = sensor.array_boresight_deg + side * sensor.electronic_limit_deg
+			draw_line(center, center + RadarSensor.to_point(edge, radius), accent_color, 1.0, true)
 
-	for i in range(contacts.size()):
-		var contact: Vector2 = contacts[i]
+	# Beam: the direction the antenna is actually looking
+	draw_line(center, center + RadarSensor.to_point(sensor.beam_azimuth, radius), sweep_color, 2.0, true)
 
-		var point: Vector2 = center + (
-			contact - Vector2(0.5, 0.5)
-		) * radius * 2.0
+	if show_ground_truth:
+		for truth in get_truth():
+			draw_arc(center + RadarSensor.to_point(truth.azimuth, truth.range) * scale,
+				6.0, 0.0, TAU, 16, truth_color, 1.0)
 
-		if point.distance_to(center) <= radius:
-			draw_demonstration_symbol(point, i)
+	for plot in sensor.plots:
+		var color := fade(plot)
+		if is_nan(plot.range):
+			# No range measurement: all we know is a bearing
+			draw_dashed_line(center, center + RadarSensor.to_point(plot.azimuth, radius), color, 1.0, 5.0)
+		else:
+			draw_circle(center + RadarSensor.to_point(plot.azimuth, plot.range) * scale, contact_radius, color)
+
+	for track in sensor.tracks:
+		if track.confirmed:
+			var point: Vector2 = sensor.predict(track)
+			if point.length() <= sensor.max_range:
+				draw_track(center + point * scale, track)
 
 
 # ==========================================
@@ -158,45 +174,36 @@ func draw_b_scope() -> void:
 			grid_color
 		)
 
-	draw_b_scope_animation(plot)
 	draw_b_scope_labels(plot)
 
-	if scene_visualization_enabled:
-		draw_scene_preview(plot)
-	else:
-		for i in range(demonstration_contacts.size()):
-			var contact: Vector2 = demonstration_contacts[i]
-			var point: Vector2 = plot.position + contact * plot.size
+	var beam_x: float = b_point(plot, sensor.beam_azimuth, 0.0).x
+	draw_line(Vector2(beam_x, plot.position.y), Vector2(beam_x, plot.end.y), sweep_color, 2.0, true)
 
-			draw_demonstration_symbol(point, i)
-			
-func draw_scene_preview(plot: Rect2) -> void:
-	for i in range(scene_contacts.size()):
-		var contact: Vector2 = scene_contacts[i]
+	if show_ground_truth:
+		for truth in get_truth():
+			if truth.range <= sensor.max_range:
+				draw_arc(b_point(plot, truth.azimuth, truth.range), 6.0, 0.0, TAU, 16, truth_color, 1.0)
 
-		# Recover centered Cartesian coordinates
-		var offset: Vector2 = (
-			contact - Vector2(0.5, 0.5)
-		) * 2.0
+	for item in sensor.plots:
+		if is_nan(item.range):
+			var x: float = b_point(plot, item.azimuth, 0.0).x
+			draw_dashed_line(Vector2(x, plot.position.y), Vector2(x, plot.end.y), fade(item), 1.0, 5.0)
+		elif item.range <= sensor.max_range:
+			draw_circle(b_point(plot, item.azimuth, item.range), contact_radius, fade(item))
 
-		# Convert Cartesian coordinates to polar coordinates
-		var distance: float = offset.length()
-		var azimuth: float = atan2(offset.x, -offset.y)
+	for track in sensor.tracks:
+		if track.confirmed:
+			var point: Vector2 = sensor.predict(track)
+			if point.length() <= sensor.max_range:
+				draw_track(b_point(plot, rad_to_deg(atan2(point.x, -point.y)), point.length()), track)
 
-		# Skip objects outside the display extent
-		if distance > 1.0:
-			continue
 
-		# Normalize coordinates for rectangular plotting
-		var normalized_x: float = (azimuth + PI) / TAU
-		var normalized_y: float = 1.0 - distance
+func b_point(plot: Rect2, azimuth: float, distance: float) -> Vector2:
+	return Vector2(
+		plot.position.x + (wrapf(azimuth, -180.0, 180.0) + 180.0) / 360.0 * plot.size.x,
+		plot.end.y - distance / sensor.max_range * plot.size.y
+	)
 
-		var point := Vector2(
-			plot.position.x + normalized_x * plot.size.x,
-			plot.position.y + normalized_y * plot.size.y
-		)
-
-		draw_demonstration_symbol(point, i)
 
 # ==========================================
 # SIGNAL SCOPE
@@ -237,21 +244,15 @@ func draw_signal_scope() -> void:
 			grid_color
 		)
 
-	var baseline: float = plot.get_center().y
-
-	draw_line(
-		Vector2(plot.position.x, baseline),
-		Vector2(plot.end.x, baseline),
-		accent_color,
-		1.5
-	)
-	draw_demonstration_signal(plot)
-	
-func set_display_animation_time(value: float) -> void:
-	display_animation_time = value
-
-	if animation_enabled:
-		queue_redraw()
+	# A-scope: received power against range along the current beam
+	var profile := sensor.range_profile(200)
+	var points := PackedVector2Array()
+	for i in profile.size():
+		var level: float = clampf((profile[i] + 10.0) / 60.0, 0.0, 1.0) # -10..50 dB
+		points.append(Vector2(
+			plot.position.x + plot.size.x * (i + 0.5) / profile.size(),
+			plot.end.y - level * plot.size.y))
+	draw_polyline(points, sweep_color, 1.5, true)
 
 
 func set_display_configuration(
@@ -267,67 +268,6 @@ func set_display_configuration(
 	queue_redraw()
 
 
-func draw_decorative_sweep(
-	center: Vector2,
-	radius: float
-) -> void:
-
-	var angle: float = (
-		-deg_to_rad(decorative_rotation_speed)
-		* display_animation_time
-		- PI / 2.0
-	)
-
-	var direction := Vector2(
-		cos(angle),
-		sin(angle)
-	)
-
-	draw_line(
-		center,
-		center + direction * radius,
-		sweep_color,
-		2.0,
-		true
-	)
-
-	# Fading decorative trail
-	for i in range(1, 25):
-		var trail_angle: float = angle + float(i) * 0.025
-
-		var trail_direction := Vector2(
-			cos(trail_angle),
-			sin(trail_angle)
-		)
-
-		var trail_color := sweep_color
-		trail_color.a = 0.2 * (1.0 - float(i) / 25.0)
-
-		draw_line(
-			center,
-			center + trail_direction * radius,
-			trail_color,
-			2.0,
-			true
-		)
-
-func draw_b_scope_animation(plot: Rect2) -> void:
-	var progress: float = (
-		sin(display_animation_time) + 1.0
-	) * 0.5
-
-	var x: float = (
-		plot.position.x + progress * plot.size.x
-	)
-
-	draw_line(
-		Vector2(x, plot.position.y),
-		Vector2(x, plot.end.y),
-		sweep_color,
-		2.0,
-		true
-	)
-	
 func draw_b_scope_labels(plot: Rect2) -> void:
 	var font: Font = ThemeDB.fallback_font
 
@@ -439,160 +379,50 @@ func draw_configuration_information() -> void:
 	)
 func set_observation_mode(mode: String) -> void:
 	observation_mode_name = mode
-
-	contact_inspection_enabled = (
-		mode == "Single Target Track (STT)"
-	)
-
-	queue_redraw()
-	
-func set_demonstration_contacts(
-	contacts: Array[Vector2]
-) -> void:
-	demonstration_contacts.assign(contacts)
 	queue_redraw()
 
 
-func clear_demonstration_contacts() -> void:
-	demonstration_contacts.clear()
-	queue_redraw()
-	
-func draw_demonstration_symbol(
-	point: Vector2,
-	index: int
-) -> void:
-	var font: Font = ThemeDB.fallback_font
+func get_truth() -> Array:
+	var result: Array = []
+	for object in sensor.observation_objects.get_children():
+		if object is RadarLabObject:
+			result.append(sensor.geometry_to(object.global_position))
+	return result
 
-	match observation_mode_name:
 
-		"Search (SRC)":
-			draw_circle(
-				point,
-				contact_radius,
-				contact_color
-			)
+func fade(plot: Dictionary) -> Color:
+	var color := contact_color
+	color.a = clampf(1.0 - (sensor.time - plot.time) / RadarSensor.PLOT_LIFETIME, 0.1, 1.0)
+	return color
 
-		"Track While Scan (TWS)":
-			draw_rect(
-				Rect2(
-					point - Vector2(5, 5),
-					Vector2(10, 10)
-				),
-				contact_color,
-				false,
-				1.5
-			)
 
-			draw_string(
-				font,
-				point + Vector2(9, -5),
-				"%02d" % (index + 1),
-				HORIZONTAL_ALIGNMENT_LEFT,
-				-1,
-				12,
-				contact_color
-			)
+func draw_track(point: Vector2, track: Dictionary) -> void:
+	var color := contact_color
+	if sensor.stt_track_id != -1 and track.id != sensor.stt_track_id:
+		color.a = 0.25
+	draw_rect(Rect2(point - Vector2(5, 5), Vector2(10, 10)), color, false, 1.5)
+	if track.id == sensor.stt_track_id:
+		draw_arc(point, 10.0, 0.0, TAU, 32, color, 1.5, true)
+	draw_string(ThemeDB.fallback_font, point + Vector2(9, -5), "T%02d" % track.id,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
 
-		"Single Target Track (STT)":
-			var color: Color = contact_color
-			if index != inspected_contact_index:
-				color.a = 0.25
 
-			draw_circle(
-				point,
-				contact_radius,
-				color
-			)
-
-			if index == inspected_contact_index:
-				draw_arc(
-					point,
-					9.0,
-					0.0,
-					TAU,
-					32,
-					contact_color,
-					1.5,
-					true
-				)
-func draw_demonstration_signal(plot: Rect2) -> void:
-	var points: PackedVector2Array = PackedVector2Array()
-	var sample_count: int = 300
-
-	for i in range(sample_count):
-		var t: float = float(i) / float(sample_count - 1)
-
-		# Independent synthetic waveform
-		var amplitude: float = sin(t * TAU * 5.0) * 0.25
-		amplitude += sin(t * TAU * 17.0) * 0.05
-
-		var x: float = plot.position.x + t * plot.size.x
-		var y: float = plot.get_center().y - amplitude * plot.size.y
-
-		points.append(Vector2(x, y))
-
-	draw_polyline(points, sweep_color, 1.5, true)
 func draw_data_source_label() -> void:
-	var source: String = "DEMONSTRATION DATA"
+	var source: String = "SIMULATED DETECTIONS"
 
-	if scene_visualization_enabled:
-		match display_type:
-			DisplayType.PPI:
-				source = "GROUND TRUTH - PLAN POSITION"
+	if display_type == DisplayType.SIGNAL_SCOPE:
+		source = "A-SCOPE: RECEIVED POWER / RANGE (-10 to 50 dB)"
+		if not sensor.can_measure_range():
+			source = "CW: NO RANGE MEASUREMENT (profile shown for reference)"
+	elif not sensor.can_measure_range():
+		source = "CW: BEARING AND DOPPLER ONLY"
+	if show_ground_truth and display_type != DisplayType.SIGNAL_SCOPE:
+		source += "  |  amber = true position"
 
-			DisplayType.B_SCOPE:
-				source = "GROUND TRUTH - AZIMUTH / DISTANCE"
+	draw_string(ThemeDB.fallback_font, Vector2(12, size.y - 12), source,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, text_color)
 
-			DisplayType.SIGNAL_SCOPE:
-				source = "SYNTHETIC SIGNAL"
 
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(12, size.y - 12),
-		source,
-		HORIZONTAL_ALIGNMENT_LEFT,
-		-1,
-		11,
-		text_color
-	)
 func inspect_next_contact() -> void:
-	var contacts: Array[Vector2] = get_active_contacts()
-
-	if contacts.is_empty():
-		return
-
-	inspected_contact_index = (
-		(inspected_contact_index + 1)
-		% contacts.size()
-	)
-
-	queue_redraw()
-
-
-func get_visible_contact_count() -> int:
-	return get_active_contacts().size()
-func set_scene_contacts(contacts: Array[Vector2]) -> void:
-	scene_contacts.assign(contacts)
-	scene_visualization_enabled = true
-
-	if scene_contacts.is_empty():
-		inspected_contact_index = 0
-	else:
-		inspected_contact_index = clampi(
-			inspected_contact_index,
-			0,
-			scene_contacts.size() - 1
-		)
-
-	queue_redraw()
-
-
-func clear_scene_contacts() -> void:
-	scene_contacts.clear()
-	queue_redraw()
-
-func get_active_contacts() -> Array[Vector2]:
-	if scene_visualization_enabled:
-		return scene_contacts
-
-	return demonstration_contacts
+	if is_instance_valid(sensor):
+		sensor.select_next_track()

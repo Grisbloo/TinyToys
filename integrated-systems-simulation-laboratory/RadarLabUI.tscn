@@ -217,6 +217,11 @@ popup/item_1/id = 1
 popup/item_2/text = "Single Target Track (STT)"
 popup/item_2/id = 2
 
+[node name="NextTargetButton" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=1900000001]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Track Next Target"
+
 [node name="EnvironmentHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=2086054173]
 unique_name_in_owner = true
 layout_mode = 2
@@ -444,6 +449,11 @@ text = "Show Sensor Cone"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Show Objects Labeling"
+
+[node name="GroundTruthToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent" unique_id=1900000002]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Ground Truth"
 
 [node name="CameraHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=572384386]
 unique_name_in_owner = true
@@ -856,6 +866,11 @@ layout_mode = 2
 [node name="ObservationApplicationStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=31707392]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="SensorStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1900000003]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
 
 [node name="SignalWorkspace" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=2105817876]
 unique_name_in_owner = true

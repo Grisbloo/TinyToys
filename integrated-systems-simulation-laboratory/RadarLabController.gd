@@ -75,11 +75,6 @@ var demonstration_time: float = 0.0
 
 func _ready() -> void:
 	apply_configuration()
-	
-	if is_instance_valid(antenna_controller):
-		demonstration_time_changed.connect(
-			antenna_controller.set_demonstration_time
-	)
 
 
 func _process(delta: float) -> void:

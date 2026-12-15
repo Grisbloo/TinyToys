@@ -16,6 +16,9 @@ enum MovementProfile {
 @export var vertical_extent: float = 2.0
 @export var phase_offset: float = 0.0
 
+@export_group("Radar Signature")
+@export var rcs_m2: float = 1.0 # radar cross-section
+
 var elapsed_time: float = 0.0
 var initial_position: Vector3
 

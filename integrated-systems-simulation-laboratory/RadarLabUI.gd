@@ -6,6 +6,7 @@ class_name RadarLabUI
 @export var engineering_grid: LabEngineeringGrid
 @export var observation_objects: Node3D
 @export var radar_controller: RadarLabController
+@export var radar_sensor: RadarSensor
 @onready var waveform: RadarLabWaveform = %SignalGraph
 @onready var radar_display: RadarLabDisplay = %RadarDisplay
 @onready var comparison_graph: RadarLabFrequencyComparison = %ComparisonGraph
@@ -19,6 +20,11 @@ class_name RadarLabUI
 @export var scene_display_extent: float = 20.0
 
 func _ready() -> void:
+	radar_display.set_sensor(radar_sensor)
+	%NextTargetButton.pressed.connect(radar_sensor.select_next_track)
+	%GroundTruthToggle.toggled.connect(
+		func(enabled: bool): radar_display.show_ground_truth = enabled
+	)
 	if is_instance_valid(radar_controller):
 		radar_controller.configuration_changed.connect(
 			update_configuration_diagnostics
@@ -416,9 +422,6 @@ func _process(_delta: float) -> void:
 			"Simulation Time: %.1f s"
 			% radar_controller.demonstration_time
 		)
-		radar_display.set_display_animation_time(
-	radar_controller.demonstration_time
-)
 
 	if is_instance_valid(radar_controller):
 		%ApplicationStatus.text = (
@@ -443,8 +446,8 @@ func _process(_delta: float) -> void:
 			"Objects in Scene: %d"
 			% observation_objects.get_child_count()
 		)
-		
-	update_scene_preview()
+
+	update_sensor_status()
 		
 func _on_freeze_signal_pressed() -> void:
 	waveform.toggle_freeze()
@@ -921,22 +924,29 @@ func update_environment_diagnostics() -> void:
 		"Application: "
 		+ application.get_item_text(application.selected)
 	)
-func update_scene_preview() -> void:
-	if not is_instance_valid(observation_objects):
+func update_sensor_status() -> void:
+	if not is_instance_valid(radar_sensor):
 		return
 
-	var contacts: Array[Vector2] = []
+	var text: String = "Detections (last %.0f s): %d" % [
+		RadarSensor.PLOT_LIFETIME, radar_sensor.plots.size()]
 
-	for object in observation_objects.get_children():
-		if object is RadarLabObject:
-			var point := Vector2(
-				object.global_position.x,
-				object.global_position.z
-			)
+	if not radar_sensor.can_track():
+		text += "\nTracking unavailable: CW measures no range"
+	elif radar_controller.observation_mode != 0:
+		text += "\nConfirmed tracks: %d" % radar_sensor.tracks.filter(
+			func(t): return t.confirmed).size()
 
-			point /= maxf(scene_display_extent, 0.001)
-			point = point * 0.5 + Vector2(0.5, 0.5)
+	if not radar_sensor.plots.is_empty():
+		var last: Dictionary = radar_sensor.plots[-1]
+		text += "\nLast: az %.0f°" % last.azimuth
+		if not is_nan(last.range):
+			text += ", %.0f m" % (last.range * radar_sensor.metres_per_unit)
+		if not is_nan(last.velocity):
+			var doppler_khz: float = (2.0 * last.velocity
+				* radar_sensor.carrier_ghz * 1e9 / 299792458.0 / 1000.0)
+			text += ", %+.0f m/s (%+.1f kHz)" % [last.velocity, doppler_khz]
+		text += ", SNR %.0f dB" % last.snr_db
 
-			contacts.append(point)
-
-	radar_display.set_scene_contacts(contacts)
+	%SensorStatus.text = text
+	%NextTargetButton.visible = radar_controller.observation_mode == 2
