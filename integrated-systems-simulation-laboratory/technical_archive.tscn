@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dpvbw7bj1fla6"]
+
+[ext_resource type="Script" uid="uid://cqm5k4kgby0lh" path="res://return_to_menu.gd" id="1_55m5p"]
+
+[node name="TechnicalArchive" type="Control" unique_id=99437324]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="ColorRect" parent="." unique_id=1090834054]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1630783726]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="MainLayout" unique_id=2035124460]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Subtitle" type="Label" parent="MainLayout" unique_id=1808564347]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EstimationLab" type="Button" parent="MainLayout" unique_id=898217292]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RadarLab" type="Button" parent="MainLayout" unique_id=1843662652]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OpticalLab" type="Button" parent="MainLayout" unique_id=1949157396]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnviromentalLab" type="Button" parent="MainLayout" unique_id=1515626993]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SimulatorLab" type="Button" parent="MainLayout" unique_id=34701789]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MainLayout" unique_id=476478904]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReturnToMainMenu" type="Button" parent="MainLayout" unique_id=899694014]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("1_55m5p")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="IntegratedSystemsSimulationLaboratory"
-run/main_scene="uid://0rdj8r2isnmm"
+run/main_scene="uid://c4yu8knhvymh"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

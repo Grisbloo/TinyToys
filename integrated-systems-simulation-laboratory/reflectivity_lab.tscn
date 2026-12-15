@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dxd3grmyytlba"]
+
+[ext_resource type="Script" uid="uid://dkgxvuas3cu87" path="res://lab_engineering_grid.gd" id="1_47pcf"]
+[ext_resource type="Script" uid="uid://jukb5d0xhont" path="res://reflectivity_lab.gd" id="1_tfviy"]
+[ext_resource type="Script" uid="uid://cteshsnfoles1" path="res://reflectivity_wave_visual.gd" id="3_pemen"]
+[ext_resource type="Script" uid="uid://0onpphk2clkq" path="res://reflectivity_interaction_visual.gd" id="4_lbtb2"]
+
+[sub_resource type="Environment" id="Environment_itrvt"]
+background_mode = 1
+background_color = Color(0.043137256, 0.078431375, 0.11764706, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_qtdp2"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpnhj"]
+albedo_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_08w04"]
+size = Vector3(2, 2, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j71u7"]
+albedo_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_ax40n"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tsudy"]
+albedo_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1egxq"]
+top_radius = 1.0
+bottom_radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxmjt"]
+albedo_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+metallic = 0.5
+roughness = 0.35
+
+[node name="ReflectivityLab" type="Node3D" unique_id=1077165629]
+script = ExtResource("1_tfviy")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1711007022]
+unique_name_in_owner = true
+environment = SubResource("Environment_itrvt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=32499654]
+unique_name_in_owner = true
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_energy = 1.2
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=473203770]
+unique_name_in_owner = true
+transform = Transform3D(0.79863554, -0.2732183, 0.5362211, 0, 0.8910065, 0.45399052, -0.601815, -0.36257297, 0.71158946, 6, 7, 8)
+current = true
+fov = 45.0
+size = 8.0
+
+[node name="EngineeringGrid" type="Node3D" parent="." unique_id=1670251110]
+unique_name_in_owner = true
+script = ExtResource("1_47pcf")
+
+[node name="SpecimenAssembly" type="Node3D" parent="." unique_id=1147479493]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Sphere" type="MeshInstance3D" parent="SpecimenAssembly" unique_id=2114592545]
+unique_name_in_owner = true
+mesh = SubResource("SphereMesh_qtdp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_kpnhj")
+
+[node name="FlatPlate" type="MeshInstance3D" parent="SpecimenAssembly" unique_id=1753804451]
+unique_name_in_owner = true
+visible = false
+mesh = SubResource("BoxMesh_08w04")
+surface_material_override/0 = SubResource("StandardMaterial3D_j71u7")
+
+[node name="Cube" type="MeshInstance3D" parent="SpecimenAssembly" unique_id=76500144]
+unique_name_in_owner = true
+visible = false
+mesh = SubResource("BoxMesh_ax40n")
+surface_material_override/0 = SubResource("StandardMaterial3D_tsudy")
+
+[node name="Cylinder" type="MeshInstance3D" parent="SpecimenAssembly" unique_id=898034460]
+unique_name_in_owner = true
+visible = false
+mesh = SubResource("CylinderMesh_1egxq")
+surface_material_override/0 = SubResource("StandardMaterial3D_uxmjt")
+
+[node name="IncidentWaveVisual" type="Node3D" parent="." unique_id=560000661]
+unique_name_in_owner = true
+script = ExtResource("3_pemen")
+
+[node name="InteractionVisual" type="Node3D" parent="." unique_id=511823933]
+unique_name_in_owner = true
+script = ExtResource("4_lbtb2")

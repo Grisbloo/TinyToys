@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://c4yu8knhvymh"]
+
+[ext_resource type="Script" uid="uid://dxsv4rvk724u0" path="res://camera_3d.gd" id="1_nnisv"]
+[ext_resource type="Script" uid="uid://dkgxvuas3cu87" path="res://lab_engineering_grid.gd" id="2_bogrx"]
+[ext_resource type="Script" uid="uid://bqkso5okr1tv6" path="res://radar_lab_platform.gd" id="3_bogrx"]
+[ext_resource type="PackedScene" uid="uid://d2xdtoclj2rwi" path="res://RadarLabUI.tscn" id="3_ddlii"]
+[ext_resource type="Script" uid="uid://y10xjbqdimql" path="res://radar_lab_environment.gd" id="3_ofq7a"]
+[ext_resource type="PackedScene" uid="uid://ds1lhiqqd70nm" path="res://radar_lab_object.tscn" id="4_ddlii"]
+[ext_resource type="Script" uid="uid://b35wnkh3t75hc" path="res://radar_lab_antenna_visuals.gd" id="4_m08w0"]
+[ext_resource type="Script" uid="uid://70jq4tecog0h" path="res://radar_lab_array_visual.gd" id="4_n41kb"]
+[ext_resource type="Script" uid="uid://d3rfqpfxua5l4" path="res://RadarLabController.gd" id="8_n41kb"]
+
+[sub_resource type="Environment" id="Environment_qtdp2"]
+background_mode = 1
+background_color = Color(0.043137256, 0.078431375, 0.11764706, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qtdp2"]
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpnhj"]
+albedo_color = Color(0.1882353, 0.23921569, 0.16862746, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j71u7"]
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tsudy"]
+albedo_color = Color(0.08235294, 0.23921569, 0.3372549, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nnisv"]
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bogrx"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddlii"]
+size = Vector3(1.8, 0.8, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtdp2"]
+albedo_color = Color(0.8784314, 0.32156864, 0.32156864, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nuuss"]
+size = Vector3(1.8, 1.2, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08w04"]
+albedo_color = Color(0.2627451, 0.7764706, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c3nw1"]
+size = Vector3(1.8, 1.2, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ax40n"]
+albedo_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m08w0"]
+top_radius = 0.0
+bottom_radius = 1.5
+height = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n41kb"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.43529412, 0.7254902, 0.8666667, 0.13333334)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m08w0"]
+size = Vector3(0.6, 0.6, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n41kb"]
+size = Vector3(4, 0.12, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofq7a"]
+size = Vector3(1.5, 0.12, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qtdp2"]
+top_radius = 0.0
+bottom_radius = 0.4
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1egxq"]
+albedo_color = Color(0.8784314, 0.32156864, 0.32156864, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ofq7a"]
+top_radius = 0.0
+bottom_radius = 1.5
+height = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nuuss"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.43529412, 0.7254902, 0.8666667, 0.13333334)
+
+[node name="RadarLab" type="Node3D" unique_id=1357492161]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1943011532]
+unique_name_in_owner = true
+environment = SubResource("Environment_qtdp2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1982006224]
+unique_name_in_owner = true
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=870919800]
+unique_name_in_owner = true
+transform = Transform3D(0.7880108, -0.2890356, 0.5435968, 0, 0.88294756, 0.46947157, -0.6156615, -0.36994866, 0.6957722, 35, 30, 45)
+current = true
+script = ExtResource("1_nnisv")
+
+[node name="EngineeringGrid" type="Node3D" parent="." unique_id=704143566]
+unique_name_in_owner = true
+script = ExtResource("2_bogrx")
+
+[node name="EnviromentalVisual" type="Node3D" parent="." unique_id=1272084062]
+unique_name_in_owner = true
+script = ExtResource("3_ofq7a")
+
+[node name="LandSurface" type="MeshInstance3D" parent="EnviromentalVisual" unique_id=80795421]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
+mesh = SubResource("PlaneMesh_qtdp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_kpnhj")
+
+[node name="OceanSurface" type="MeshInstance3D" parent="EnviromentalVisual" unique_id=30789810]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
+visible = false
+mesh = SubResource("PlaneMesh_j71u7")
+surface_material_override/0 = SubResource("StandardMaterial3D_tsudy")
+
+[node name="Observerplatform" type="Node3D" parent="." unique_id=705694001 node_paths=PackedStringArray("ground_station", "airborne_platform")]
+unique_name_in_owner = true
+script = ExtResource("3_bogrx")
+ground_station = NodePath("PlatformVisual/GroundStation")
+airborne_platform = NodePath("PlatformVisual/AirbornePlatform")
+
+[node name="PlatformVisual" type="Node3D" parent="Observerplatform" unique_id=1979775923]
+unique_name_in_owner = true
+
+[node name="GroundStation" type="Node3D" parent="Observerplatform/PlatformVisual" unique_id=511407300]
+
+[node name="Base" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=1647253393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_nnisv")
+
+[node name="Support" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=1876424108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("CylinderMesh_bogrx")
+
+[node name="RotatingAssembly" type="Node3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=1459300217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+
+[node name="Dish" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation/RotatingAssembly" unique_id=2038258908]
+mesh = SubResource("BoxMesh_ddlii")
+surface_material_override/0 = SubResource("StandardMaterial3D_qtdp2")
+
+[node name="PESAAssembly" type="Node3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=1602958900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+visible = false
+
+[node name="ArrayPanel" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation/PESAAssembly" unique_id=114395553]
+mesh = SubResource("BoxMesh_nuuss")
+surface_material_override/0 = SubResource("StandardMaterial3D_08w04")
+
+[node name="AESAAssembly" type="Node3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=67986381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+visible = false
+
+[node name="ArrayPanel" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation/AESAAssembly" unique_id=2124768365]
+mesh = SubResource("BoxMesh_c3nw1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ax40n")
+
+[node name="ArrayElements" type="Node3D" parent="Observerplatform/PlatformVisual/GroundStation/AESAAssembly" unique_id=1664657751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09)
+script = ExtResource("4_n41kb")
+
+[node name="VisualizationOrigin" type="Node3D" parent="Observerplatform/PlatformVisual/GroundStation" unique_id=124743068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+
+[node name="DirectionVisual" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/GroundStation/VisualizationOrigin" unique_id=1020941203]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -2)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_m08w0")
+surface_material_override/0 = SubResource("StandardMaterial3D_n41kb")
+
+[node name="AirbornePlatform" type="Node3D" parent="Observerplatform/PlatformVisual" unique_id=1660293537]
+visible = false
+
+[node name="Fuselage" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/AirbornePlatform" unique_id=772270054]
+mesh = SubResource("BoxMesh_m08w0")
+
+[node name="Wings" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/AirbornePlatform" unique_id=1068956677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+mesh = SubResource("BoxMesh_n41kb")
+
+[node name="Tail" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/AirbornePlatform" unique_id=479469996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+mesh = SubResource("BoxMesh_ofq7a")
+
+[node name="NoseCone" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/AirbornePlatform" unique_id=882596598]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.9)
+mesh = SubResource("CylinderMesh_qtdp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_1egxq")
+
+[node name="VisualizationOrigin" type="Node3D" parent="Observerplatform/PlatformVisual/AirbornePlatform" unique_id=1482599358]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -2.3)
+
+[node name="DirectionVisual" type="MeshInstance3D" parent="Observerplatform/PlatformVisual/AirbornePlatform/VisualizationOrigin" unique_id=1563843751]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -2)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ofq7a")
+surface_material_override/0 = SubResource("StandardMaterial3D_nuuss")
+
+[node name="AntennaController" type="Node" parent="Observerplatform" unique_id=513019220 node_paths=PackedStringArray("mechanical_assembly", "pesa_assembly", "aesa_assembly", "nose_cone", "ground_direction_visual", "airborne_direction_visual", "ground_visualization_origin", "airborne_visualization_origin")]
+unique_name_in_owner = true
+script = ExtResource("4_m08w0")
+mechanical_assembly = NodePath("../PlatformVisual/GroundStation/RotatingAssembly")
+pesa_assembly = NodePath("../PlatformVisual/GroundStation/PESAAssembly")
+aesa_assembly = NodePath("../PlatformVisual/GroundStation/AESAAssembly")
+nose_cone = NodePath("../PlatformVisual/AirbornePlatform/NoseCone")
+ground_direction_visual = NodePath("../PlatformVisual/GroundStation/VisualizationOrigin/DirectionVisual")
+airborne_direction_visual = NodePath("../PlatformVisual/AirbornePlatform/VisualizationOrigin/DirectionVisual")
+ground_visualization_origin = NodePath("../PlatformVisual/GroundStation/VisualizationOrigin")
+airborne_visualization_origin = NodePath("../PlatformVisual/AirbornePlatform/VisualizationOrigin")
+
+[node name="ObservationObjects" type="Node3D" parent="." unique_id=1504133845]
+unique_name_in_owner = true
+
+[node name="ObservationObject" parent="ObservationObjects" unique_id=456302123 instance=ExtResource("4_ddlii")]
+unique_name_in_owner = true
+vertical_extent = 0.0
+
+[node name="ObservationObject2" parent="ObservationObjects" unique_id=1543335292 instance=ExtResource("4_ddlii")]
+unique_name_in_owner = true
+movement_profile = 2
+animation_speed = 0.3
+horizontal_extent = 8.0
+vertical_extent = 0.0
+phase_offset = 1.0
+
+[node name="ObservationObject3" parent="ObservationObjects" unique_id=2018620817 instance=ExtResource("4_ddlii")]
+unique_name_in_owner = true
+movement_profile = 4
+animation_speed = 0.7
+horizontal_extent = 6.0
+vertical_extent = 3.0
+phase_offset = 2.0
+
+[node name="RadarLabUI" parent="." unique_id=2141131004 node_paths=PackedStringArray("observer_platform", "antenna_controller", "engineering_grid", "observation_objects", "radar_controller", "radar_environment") instance=ExtResource("3_ddlii")]
+observer_platform = NodePath("../Observerplatform")
+antenna_controller = NodePath("../Observerplatform/AntennaController")
+engineering_grid = NodePath("../EngineeringGrid")
+observation_objects = NodePath("../ObservationObjects")
+radar_controller = NodePath("../RadarLabController")
+radar_environment = NodePath("../EnviromentalVisual")
+
+[node name="ViewportController" parent="RadarLabUI" index="3" unique_id=1070262162 node_paths=PackedStringArray("source_camera")]
+source_camera = NodePath("../../Camera3D")
+
+[node name="CameraPresetController" parent="RadarLabUI" index="4" unique_id=243153026 node_paths=PackedStringArray("camera")]
+camera = NodePath("../../Camera3D")
+
+[node name="RadarLabController" type="Node" parent="." unique_id=245944968 node_paths=PackedStringArray("observer_platform", "antenna_controller")]
+script = ExtResource("8_n41kb")
+observer_platform = NodePath("../Observerplatform")
+antenna_controller = NodePath("../Observerplatform/AntennaController")
+
+[editable path="RadarLabUI"]

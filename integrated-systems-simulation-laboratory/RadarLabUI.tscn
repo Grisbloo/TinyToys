@@ -1,0 +1,1085 @@
+[gd_scene format=3 uid="uid://d2xdtoclj2rwi"]
+
+[ext_resource type="Script" uid="uid://bqwfk2h0325t0" path="res://radar_lab_waveform.gd" id="1_7bo0v"]
+[ext_resource type="Script" uid="uid://b1c5bwkm631fi" path="res://RadarLabUI.gd" id="1_ml0ir"]
+[ext_resource type="Script" uid="uid://b7j7w3ecitugf" path="res://radar_lab_visualization_legend.gd" id="2_fleyf"]
+[ext_resource type="Script" uid="uid://bup33yqcxhvb1" path="res://radar_lab_display.gd" id="3_fleyf"]
+[ext_resource type="Script" uid="uid://dhhpgcje503bg" path="res://radar_lab_dashboard_mode.gd" id="4_n3ti4"]
+[ext_resource type="Script" uid="uid://bgk0td177dsmf" path="res://lab_viewport_controller.gd" id="5_bb6kb"]
+[ext_resource type="Script" uid="uid://dm62g38u56g6o" path="res://radar_lab_frequency_comparison.gd" id="5_fvvt7"]
+[ext_resource type="PackedScene" uid="uid://dxd3grmyytlba" path="res://reflectivity_lab.tscn" id="6_jdfs2"]
+[ext_resource type="Script" uid="uid://bskxi2tcu6tv7" path="res://reflectivity_graph.gd" id="7_h3sor"]
+[ext_resource type="Script" uid="uid://bbea38fmmfeg2" path="res://lab_camera_presets.gd" id="8_27gr5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpnhj"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16078432, 0.27058825, 0.34117648, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ml0ir"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtdp2"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16078432, 0.27058825, 0.34117648, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ax40n"]
+bg_color = Color(0.08627451, 0.13725491, 0.18431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16078432, 0.27058825, 0.34117648, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="RadarLabUI" type="CanvasLayer" unique_id=2141131004 node_paths=PackedStringArray("reflectivity_lab")]
+script = ExtResource("1_ml0ir")
+reflectivity_lab = NodePath("MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityVisualization/ReflectivityViewportContainer/ReflectivityViewport/ReflectivityLab")
+
+[node name="DashBoardBackground" type="ColorRect" parent="." unique_id=300962387]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.09803922, 0.13725491, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=1447906230]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MainLayout" unique_id=1603505997]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ApplicationTitle" type="Label" parent="MainLayout/TopBar" unique_id=481742197]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+text = "RADAR LABORATORY"
+
+[node name="ApplicationSubtitle" type="Label" parent="MainLayout/TopBar" unique_id=2037423606]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+
+[node name="DashboardMode" type="OptionButton" parent="MainLayout/TopBar" unique_id=772920916]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Laboratory Observation"
+popup/item_0/id = 0
+popup/item_1/text = "Signal Analysis"
+popup/item_1/id = 1
+popup/item_2/text = "Reflectivity Analysis"
+popup/item_2/id = 2
+
+[node name="Workspace" type="HBoxContainer" parent="MainLayout" unique_id=1418541931]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Sidebar" type="PanelContainer" parent="MainLayout/Workspace" unique_id=1409646198]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 0)
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kpnhj")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/Workspace/Sidebar" unique_id=945575975]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VScrollBar" type="ScrollContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer" unique_id=457454131]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SidebarLayout" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar" unique_id=824420650]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlatformHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1111288077]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "▼ Platform Configuration"
+alignment = 0
+
+[node name="PlatformContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1211471596]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlatformLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/PlatformContent" unique_id=1893814846]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Platform type"
+
+[node name="PlatformDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/PlatformContent" unique_id=1585036805]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "GroundStation"
+popup/item_0/id = 0
+popup/item_1/text = "Airborne Platform"
+popup/item_1/id = 1
+
+[node name="RadarHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1886820838]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "▼ Radar Configuration
+"
+alignment = 0
+
+[node name="RadarContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=888578684]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AntennaArchitectureLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=1119016230]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Antenna Architecture"
+
+[node name="AntennaArchitectureDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=1285017324]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Mechanical"
+popup/item_0/id = 0
+popup/item_1/text = "Passively Electronically Scanned Array (PESA)"
+popup/item_1/id = 1
+popup/item_2/text = "Actively Electronically Scanned Array (AESA)"
+popup/item_2/id = 2
+
+[node name="WaveformTypeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=1899038480]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Waveform Type"
+
+[node name="WaveformTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=499785052]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Continuous Wave (CW)"
+popup/item_0/id = 0
+popup/item_1/text = "Pulse"
+popup/item_1/id = 1
+popup/item_2/text = "Pulse-Doppler (PD)"
+popup/item_2/id = 2
+
+[node name="ObservationModeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=949082861]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Observation Mode"
+
+[node name="ObservationModeDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent" unique_id=1018711185]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Search (SRC)"
+popup/item_0/id = 0
+popup/item_1/text = "Track-while-scan (TWS)"
+popup/item_1/id = 1
+popup/item_2/text = "Single Target Track (STT)"
+popup/item_2/id = 2
+
+[node name="EnvironmentHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=2086054173]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "▼ Environment Configuration
+"
+alignment = 0
+
+[node name="EnvironmentContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=976399872]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackgroundTypeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=1708445658]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Background Type"
+
+[node name="BackgroundTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=2007869200]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Clear Sky"
+popup/item_0/id = 0
+popup/item_1/text = "Land"
+popup/item_1/id = 1
+popup/item_2/text = "Ocean"
+popup/item_2/id = 2
+
+[node name="ObservationApplicationLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=978040796]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Observation Application"
+
+[node name="ObservationApplicationDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=597412368]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "General Observation"
+popup/item_0/id = 0
+popup/item_1/text = "GMTI"
+popup/item_1/id = 1
+popup/item_2/text = "Maritime"
+popup/item_2/id = 2
+
+[node name="ObservationGeometryLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=1365366787]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Observation Geometry"
+
+[node name="ObservationGeometryDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=1370324967]
+unique_name_in_owner = true
+layout_mode = 2
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Level"
+popup/item_0/id = 0
+popup/item_1/text = "Look-up"
+popup/item_1/id = 1
+popup/item_2/text = "Look-down"
+popup/item_2/id = 2
+
+[node name="EnvironmentExplanation" type="RichTextLabel" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent" unique_id=589766882]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Observation Mode"
+fit_content = true
+
+[node name="WaveformHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=2140479391]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "▶ Waveform Parameters"
+alignment = 0
+
+[node name="WaveformContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=909217363]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AmplitudeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=384585435]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Normalized Amplitude"
+
+[node name="AmplitudeValue" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=481466926]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.1
+max_value = 1.5
+step = 0.1
+value = 1.0
+
+[node name="FrequencyLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=873808687]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Carrier Frequency"
+
+[node name="FrequencyValue" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=1171318529]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.5
+max_value = 40.0
+step = 0.5
+value = 3.0
+suffix = "Hz"
+
+[node name="PhaseLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=1063729166]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Carrier Phase"
+
+[node name="PhaseValue" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=15377335]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 360.0
+step = 15.0
+
+[node name="ShowEnvelopeToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=271685520]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Show Pulse Envelope"
+
+[node name="AnimateSignalToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=1436599866]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Animate Signal"
+
+[node name="FreezeSignalButton" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=1929533703]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Freeze Signal"
+
+[node name="ResetWaveformButton" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent" unique_id=1717171707]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Parameters"
+
+[node name="ComparisonHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=368657915]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "▼ Frequency Comparison"
+alignment = 0
+
+[node name="ComparisonContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1915498382]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReferenceFrequencyLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=332458909]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reference Frequency"
+
+[node name="ReferenceFrequencyValue" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=1318835895]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.5
+max_value = 40.0
+step = 0.1
+value = 3.0
+suffix = "Hz"
+
+[node name="ComparisonFrequencyLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=71139995]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Comparison Frequency"
+
+[node name="ComparisonFrequencyValue" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=1714111729]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.5
+max_value = 40.0
+step = 0.1
+value = 3.5
+suffix = "Hz"
+
+[node name="FrequencyDifferenceLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=314084743]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Independent Frequency Comparison"
+
+[node name="ResetComparisonButton" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=1852989484]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Comparison"
+
+[node name="LinkFrequencyToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent" unique_id=948035530]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Link to Carrier Frequency"
+
+[node name="DebugHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1479368002]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "▼ Visual Debugging"
+alignment = 0
+
+[node name="DebugContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=853168219]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GridToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent" unique_id=465577338]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Engineering Grid"
+
+[node name="AxesToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent" unique_id=2106018786]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Coordinate Axes"
+
+[node name="AntennaVisualToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent" unique_id=1195443627]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Sensor Cone"
+
+[node name="ObjectLabelsToggle" type="CheckButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent" unique_id=1501357109]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Objects Labeling"
+
+[node name="CameraHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=572384386]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▼ Camera Configuration"
+alignment = 0
+
+[node name="CameraContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1795735740]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CameraPresetLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent" unique_id=825580845]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Viewing preset"
+
+[node name="CameraPresetDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent" unique_id=1451582751]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 5
+popup/item_0/text = "Free Perspective"
+popup/item_0/id = 0
+popup/item_1/text = "Top Down"
+popup/item_1/id = 1
+popup/item_2/text = "Isometric"
+popup/item_2/id = 2
+popup/item_3/text = "Front View"
+popup/item_3/id = 3
+popup/item_4/text = "Side View"
+popup/item_4/id = 4
+
+[node name="CameraZoomLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent" unique_id=2116398469]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orthographic Zoom"
+
+[node name="CameraZoomLevel" type="SpinBox" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent" unique_id=1580749490]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 10.0
+max_value = 150.0
+value = 45.0
+
+[node name="SpecimenHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=864673195]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▼ Specimen Configuration"
+alignment = 0
+
+[node name="SpecimenContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=541250067]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SpecimenTypeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=681732836]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Geometry"
+
+[node name="SpecimenTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1311384412]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 4
+popup/item_0/text = "Sphere"
+popup/item_0/id = 0
+popup/item_1/text = "Flat Plate"
+popup/item_1/id = 1
+popup/item_2/text = "Cube"
+popup/item_2/id = 2
+popup/item_3/text = "Cylinder"
+popup/item_3/id = 3
+
+[node name="RotationXLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=628428571]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X Rotation: 0°"
+
+[node name="RotationXSlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=435897788]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+
+[node name="RotationYLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1486419751]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Y Rotation: 0°"
+
+[node name="RotationYSlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=141677822]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+
+[node name="RotationZLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1840145939]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Z Rotation: 0°"
+
+[node name="RotationZSlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1379670886]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+
+[node name="ResetSpecimenRotation" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1460368052]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Orientation"
+
+[node name="InteractionLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=520455364]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wave Interaction"
+
+[node name="InteractionDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1116679205]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 5
+popup/item_0/text = "Incident Only"
+popup/item_0/id = 0
+popup/item_1/text = "Specular Reflection"
+popup/item_1/id = 1
+popup/item_2/text = "Diffuse Scattering"
+popup/item_2/id = 2
+popup/item_3/text = "Absorption"
+popup/item_3/id = 3
+popup/item_4/text = "Diffraction"
+popup/item_4/id = 4
+
+[node name="EnergyDistributionLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1901233111]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Illustrative Energy Distribution"
+
+[node name="ReflectionAmountLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=2094379663]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReflectionAmountSlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=652815711]
+unique_name_in_owner = true
+layout_mode = 2
+value = 40.0
+
+[node name="AbsorptionAmountLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=1852728780]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AbsorptionAmountSlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent" unique_id=749810535]
+unique_name_in_owner = true
+layout_mode = 2
+value = 30.0
+
+[node name="MaterialHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=921248580]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▼ Material Properties"
+alignment = 0
+
+[node name="MaterialContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1237659674]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MaterialTypeLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=519543553]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Viewing preset"
+
+[node name="MaterialTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=87672205]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+fit_to_longest_item = false
+item_count = 4
+popup/item_0/text = "Ideal Conductor"
+popup/item_0/id = 0
+popup/item_1/text = "Dielectric"
+popup/item_1/id = 1
+popup/item_2/text = "Magnetic Material"
+popup/item_2/id = 2
+popup/item_3/text = "Ideal Insulator"
+popup/item_3/id = 3
+
+[node name="ConductivityLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=1377167908]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orthographic Zoom"
+
+[node name="PermittivityLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=387687802]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orthographic Zoom"
+
+[node name="PermeabilityLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=750571914]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Orthographic Zoom"
+
+[node name="MaterialExplanation" type="RichTextLabel" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent" unique_id=1478623906]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+
+[node name="WavelengthHeader" type="Button" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=1022974967]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▼ Wavelength Configuration"
+alignment = 0
+
+[node name="WavelengthContent" type="VBoxContainer" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout" unique_id=389749676]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WavelengthFrequencyLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthContent" unique_id=855435551]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wavelength Frequency"
+
+[node name="WavelengthFrequencySlider" type="HSlider" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthContent" unique_id=1502423713]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+step = 0.1
+value = 3.0
+
+[node name="WavelengthValueLabel" type="Label" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthContent" unique_id=952929697]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wavelength Value"
+
+[node name="WavelengthExplanation" type="RichTextLabel" parent="MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthContent" unique_id=1563048484]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+
+[node name="Dashboard" type="VBoxContainer" parent="MainLayout/Workspace" unique_id=295866780]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LaboratoryWorkspace" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=236981545]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VisualizationPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace" unique_id=1908627044]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ml0ir")
+
+[node name="VisualizationLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel" unique_id=1961113057]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Live 3D Laboratory Observation" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout" unique_id=610217493]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.56078434, 0.6509804, 0.73333335, 1)
+text = "Live 3D Laboratory Observation"
+
+[node name="Visualization Legend" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout" unique_id=1330757959]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_fleyf")
+
+[node name="3DObservationViewport" type="SubViewportContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout" unique_id=951142620]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="ObservationViewport" type="SubViewport" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout/3DObservationViewport" unique_id=1617821737]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(1246, 220)
+render_target_update_mode = 4
+
+[node name="ObservationCamera" type="Camera3D" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport" unique_id=1277790297]
+unique_name_in_owner = true
+current = true
+far = 1000.0
+
+[node name="SensorRow" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace" unique_id=1018323267]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SensorDisplayPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow" unique_id=1316553514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtdp2")
+
+[node name="SensorDisplayLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel" unique_id=1441403249]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SensorDisplayTopBar" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel/SensorDisplayLayout" unique_id=969715699]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SensorDisplayTitle" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel/SensorDisplayLayout/SensorDisplayTopBar" unique_id=1448676145]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Simulated Sensor Display"
+
+[node name="DisplayTypeDropdown" type="OptionButton" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel/SensorDisplayLayout/SensorDisplayTopBar" unique_id=970459196]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Plan Position Indicator (PPI)"
+popup/item_0/id = 0
+popup/item_1/text = "B-Scope"
+popup/item_1/id = 1
+popup/item_2/text = "Signal Scope"
+popup/item_2/id = 2
+
+[node name="RadarDisplay" type="Control" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel/SensorDisplayLayout" unique_id=1037651559]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_fleyf")
+
+[node name="SensorDisplayLegend" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/SensorDisplayPanel/SensorDisplayLayout" unique_id=537049741]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Normalized continous waveform"
+
+[node name="DiagnosticsPanel" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow" unique_id=1557226814]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ax40n")
+
+[node name="DiagnosticsLayout" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel" unique_id=1063137228]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DiagnosticsTitle" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=842962272]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="HSeparator" type="HSeparator" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=681403237]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlatformStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=587305547]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ArchitectureStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=257483284]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WaveformStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1670621584]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObservationModeStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1627201365]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObservationModeExplanation" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=710634575]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="HSeparator2" type="HSeparator" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1645073038]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SimulationTimeStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1747844181]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObjectCountStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1308530125]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackgroundStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=1290770005]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObservationGeometryStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=493928184]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ObservationApplicationStatus" type="Label" parent="MainLayout/Workspace/Dashboard/LaboratoryWorkspace/SensorRow/DiagnosticsPanel/DiagnosticsLayout" unique_id=31707392]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SignalWorkspace" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=2105817876]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SignalTitle" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=212170304]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continous Wave Demonstration"
+
+[node name="SignalGraph" type="Control" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=1454371423]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+mouse_filter = 2
+script = ExtResource("1_7bo0v")
+
+[node name="ComparisonTitle" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=208910944]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Frequency Comparison"
+
+[node name="ComparisonGraph" type="Control" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=2087578351]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+mouse_filter = 2
+script = ExtResource("5_fvvt7")
+
+[node name="SignalStatistics" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=1282076748]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReferencePeriodLabel" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace/SignalStatistics" unique_id=260928696]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+
+[node name="ComparisonPeriodLabel" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace/SignalStatistics" unique_id=595847916]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+
+[node name="BeatFrequencyLabel" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace/SignalStatistics" unique_id=826985500]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+
+[node name="PhaseDifferenceLabel" type="Label" parent="MainLayout/Workspace/Dashboard/SignalWorkspace/SignalStatistics" unique_id=1092547253]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+
+[node name="SignalExplanation" type="RichTextLabel" parent="MainLayout/Workspace/Dashboard/SignalWorkspace" unique_id=1740035711]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReflectivityWorkspace" type="VBoxContainer" parent="MainLayout/Workspace/Dashboard" unique_id=396039056]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReflectivityTitle" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=740476026]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reflectivity Analysis"
+
+[node name="ReflectivityDiagnostics" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=874367518]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6627451, 0.7411765, 1)
+autowrap_mode = 3
+
+[node name="ReflectivityLegend" type="HBoxContainer" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=1596648354]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="IncidentLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=1140720876]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2627451, 0.7764706, 0.35686275, 1)
+text = "● Incident"
+horizontal_alignment = 1
+
+[node name="ReflectionLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=1687855410]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.67058825, 0.32941177, 1)
+text = "● Reflection"
+horizontal_alignment = 1
+
+[node name="ScatteringLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=1045386259]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.4745098, 0.8745098, 1)
+text = "● Scattering"
+horizontal_alignment = 1
+
+[node name="AbsorptionLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=707595539]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.32156864, 0.32156864, 1)
+text = "● Absorption"
+horizontal_alignment = 1
+
+[node name="SpecimenLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=753969171]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 0.61960787, 0.8784314, 1)
+text = "● Specimen"
+horizontal_alignment = 1
+
+[node name="DiffractionLegend" type="Label" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityLegend" unique_id=286044602]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32156864, 0.8392157, 0.8392157, 1)
+text = "● Diffraction"
+horizontal_alignment = 1
+
+[node name="ReflectivityVisualization" type="PanelContainer" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=1934388361]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReflectivityViewportContainer" type="SubViewportContainer" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityVisualization" unique_id=2091891397]
+unique_name_in_owner = true
+layout_mode = 2
+stretch = true
+
+[node name="ReflectivityViewport" type="SubViewport" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityVisualization/ReflectivityViewportContainer" unique_id=1159411472]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 0
+
+[node name="ReflectivityLab" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace/ReflectivityVisualization/ReflectivityViewportContainer/ReflectivityViewport" unique_id=1077165629 instance=ExtResource("6_jdfs2")]
+
+[node name="ReflectivityGraph" type="Control" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=856157899]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+script = ExtResource("7_h3sor")
+
+[node name="ReflectivityExplanation" type="RichTextLabel" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=254368278]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+
+[node name="RCSReference" type="RichTextLabel" parent="MainLayout/Workspace/Dashboard/ReflectivityWorkspace" unique_id=2032346524]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Radar Cross-Section (RCS)[/b]
+
+Radar cross-section describes the strength of electromagnetic scattering in an observation direction.
+
+Units: square meters (m²) or decibels relative to one square meter (dBsm).
+
+RCS is not necessarily equal to physical surface area or projected geometric area.
+
+Geometry, orientation, frequency, material properties and polarization can influence electromagnetic scattering.
+
+The illustrations in this laboratory are qualitative and do not calculate physical RCS."
+fit_content = true
+
+[node name="StatusBar" type="HBoxContainer" parent="MainLayout" unique_id=383142331]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ApplicationStatus" type="Label" parent="MainLayout/StatusBar" unique_id=466436502]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43529412, 0.7254902, 0.8666667, 1)
+
+[node name="DashboardModeController" type="Node" parent="." unique_id=1338197971 node_paths=PackedStringArray("mode_dropdown", "laboratory_workspace", "signal_workspace", "reflectivity_workspace", "platform_header", "platform_content", "radar_header", "radar_content", "waveform_header", "waveform_content", "comparison_header", "comparison_content", "wavelength_header", "wavelength_content", "debug_header", "debug_content", "camera_header", "camera_content", "specimen_header", "specimen_content", "material_header", "material_content", "environment_header", "environment_content")]
+unique_name_in_owner = true
+script = ExtResource("4_n3ti4")
+mode_dropdown = NodePath("../MainLayout/TopBar/DashboardMode")
+laboratory_workspace = NodePath("../MainLayout/Workspace/Dashboard/LaboratoryWorkspace")
+signal_workspace = NodePath("../MainLayout/Workspace/Dashboard/SignalWorkspace")
+reflectivity_workspace = NodePath("../MainLayout/Workspace/Dashboard/ReflectivityWorkspace")
+platform_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/PlatformHeader")
+platform_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/PlatformContent")
+radar_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarHeader")
+radar_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/RadarContent")
+waveform_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformHeader")
+waveform_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WaveformContent")
+comparison_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonHeader")
+comparison_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/ComparisonContent")
+wavelength_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthHeader")
+wavelength_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/WavelengthContent")
+debug_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugHeader")
+debug_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/DebugContent")
+camera_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraHeader")
+camera_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent")
+specimen_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenHeader")
+specimen_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/SpecimenContent")
+material_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialHeader")
+material_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/MaterialContent")
+environment_header = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentHeader")
+environment_content = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/EnvironmentContent")
+
+[node name="ViewportController" type="Node" parent="." unique_id=1070262162 node_paths=PackedStringArray("observation_viewport", "observation_camera")]
+unique_name_in_owner = true
+script = ExtResource("5_bb6kb")
+observation_viewport = NodePath("../MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport")
+observation_camera = NodePath("../MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport/ObservationCamera")
+
+[node name="CameraPresetController" type="Node" parent="." unique_id=243153026 node_paths=PackedStringArray("camera", "preset_dropdown", "zoom_control")]
+unique_name_in_owner = true
+script = ExtResource("8_27gr5")
+camera = NodePath("../MainLayout/Workspace/Dashboard/LaboratoryWorkspace/VisualizationPanel/VisualizationLayout/3DObservationViewport/ObservationViewport/ObservationCamera")
+preset_dropdown = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent/CameraPresetDropdown")
+zoom_control = NodePath("../MainLayout/Workspace/Sidebar/MarginContainer/VScrollBar/SidebarLayout/CameraContent/CameraZoomLevel")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ds1lhiqqd70nm"]
+
+[ext_resource type="Script" uid="uid://bj1ff1yye7n66" path="res://radar_lab_object.gd" id="1_htxix"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_tmc7t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tmc7t"]
+albedo_color = Color(0.115928106, 0.35619384, 0.1567567, 1)
+
+[node name="ObservationObject" type="Node3D" unique_id=456302123]
+script = ExtResource("1_htxix")
+
+[node name="ObjectMesh" type="MeshInstance3D" parent="." unique_id=301734364]
+mesh = SubResource("SphereMesh_tmc7t")
+surface_material_override/0 = SubResource("StandardMaterial3D_tmc7t")
+
+[node name="ObjectLabel" type="Label3D" parent="." unique_id=394484924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+billboard = 1
+text = "Observation Object"
