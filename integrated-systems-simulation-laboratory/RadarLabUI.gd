@@ -15,6 +15,8 @@ class_name RadarLabUI
 	%ReflectivityGraph
 @export_group("Reflectivity Analysis")
 @export var reflectivity_lab: ReflectivityLab
+@export_group("Scene Visualization")
+@export var scene_display_extent: float = 20.0
 
 func _ready() -> void:
 	if is_instance_valid(radar_controller):
@@ -441,6 +443,8 @@ func _process(_delta: float) -> void:
 			"Objects in Scene: %d"
 			% observation_objects.get_child_count()
 		)
+		
+	update_scene_preview()
 		
 func _on_freeze_signal_pressed() -> void:
 	waveform.toggle_freeze()
@@ -917,3 +921,22 @@ func update_environment_diagnostics() -> void:
 		"Application: "
 		+ application.get_item_text(application.selected)
 	)
+func update_scene_preview() -> void:
+	if not is_instance_valid(observation_objects):
+		return
+
+	var contacts: Array[Vector2] = []
+
+	for object in observation_objects.get_children():
+		if object is RadarLabObject:
+			var point := Vector2(
+				object.global_position.x,
+				object.global_position.z
+			)
+
+			point /= maxf(scene_display_extent, 0.001)
+			point = point * 0.5 + Vector2(0.5, 0.5)
+
+			contacts.append(point)
+
+	radar_display.set_scene_contacts(contacts)

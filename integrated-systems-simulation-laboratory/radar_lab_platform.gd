@@ -30,3 +30,13 @@ func set_platform(platform: int) -> void:
 			airborne_platform.visible = true
 
 			airborne_platform.position.y = airborne_height
+
+func get_active_platform() -> Node3D:
+	match current_platform:
+		PlatformType.GROUND_STATION:
+			return ground_station
+
+		PlatformType.AIRBORNE:
+			return airborne_platform
+
+	return null

@@ -23,6 +23,8 @@ enum DisplayType {
 @export var contact_radius: float = 3.0
 var inspected_contact_index: int = 0
 var contact_inspection_enabled: bool = false
+var scene_contacts: Array[Vector2] = []
+var scene_visualization_enabled: bool = false
 
 var demonstration_contacts: Array[Vector2] = []
 
@@ -36,13 +38,6 @@ var observation_mode_name: String = "Search (SRC)"
 func _ready() -> void:
 	resized.connect(queue_redraw)
 	queue_redraw()
-	var example_contacts: Array[Vector2] = [
-	Vector2(0.25, 0.35),
-	Vector2(0.65, 0.45),
-	Vector2(0.55, 0.80)
-]
-
-	set_demonstration_contacts(example_contacts)
 
 
 func set_display_type(value: int) -> void:
@@ -106,8 +101,13 @@ func draw_ppi() -> void:
 	draw_decorative_sweep(center, radius)
 	draw_ppi_labels(center, radius)
 	
-	for i in range(demonstration_contacts.size()):
-		var contact: Vector2 = demonstration_contacts[i]
+	var contacts: Array[Vector2] = demonstration_contacts
+
+	if scene_visualization_enabled:
+		contacts = scene_contacts
+
+	for i in range(contacts.size()):
+		var contact: Vector2 = contacts[i]
 
 		var point: Vector2 = center + (
 			contact - Vector2(0.5, 0.5)
@@ -132,6 +132,7 @@ func draw_b_scope() -> void:
 
 	draw_rect(plot, grid_color, false, 1.0)
 
+	# Vertical grid lines
 	for i in range(1, 8):
 		var x: float = (
 			plot.position.x +
@@ -144,6 +145,7 @@ func draw_b_scope() -> void:
 			grid_color
 		)
 
+	# Horizontal grid lines
 	for i in range(1, 5):
 		var y: float = (
 			plot.position.y +
@@ -155,13 +157,44 @@ func draw_b_scope() -> void:
 			Vector2(plot.end.x, y),
 			grid_color
 		)
+
 	draw_b_scope_animation(plot)
 	draw_b_scope_labels(plot)
-	
-	for i in range(demonstration_contacts.size()):
-		var contact: Vector2 = demonstration_contacts[i]
 
-		var point: Vector2 = plot.position + contact * plot.size
+	if scene_visualization_enabled:
+		draw_scene_preview(plot)
+	else:
+		for i in range(demonstration_contacts.size()):
+			var contact: Vector2 = demonstration_contacts[i]
+			var point: Vector2 = plot.position + contact * plot.size
+
+			draw_demonstration_symbol(point, i)
+			
+func draw_scene_preview(plot: Rect2) -> void:
+	for i in range(scene_contacts.size()):
+		var contact: Vector2 = scene_contacts[i]
+
+		# Recover centered Cartesian coordinates
+		var offset: Vector2 = (
+			contact - Vector2(0.5, 0.5)
+		) * 2.0
+
+		# Convert Cartesian coordinates to polar coordinates
+		var distance: float = offset.length()
+		var azimuth: float = atan2(offset.x, -offset.y)
+
+		# Skip objects outside the display extent
+		if distance > 1.0:
+			continue
+
+		# Normalize coordinates for rectangular plotting
+		var normalized_x: float = (azimuth + PI) / TAU
+		var normalized_y: float = 1.0 - distance
+
+		var point := Vector2(
+			plot.position.x + normalized_x * plot.size.x,
+			plot.position.y + normalized_y * plot.size.y
+		)
 
 		draw_demonstration_symbol(point, i)
 
@@ -218,7 +251,7 @@ func set_display_animation_time(value: float) -> void:
 	display_animation_time = value
 
 	if animation_enabled:
-		update_example_contacts(value)
+		queue_redraw()
 
 
 func set_display_configuration(
@@ -298,9 +331,25 @@ func draw_b_scope_animation(plot: Rect2) -> void:
 func draw_b_scope_labels(plot: Rect2) -> void:
 	var font: Font = ThemeDB.fallback_font
 
+	# Azimuth markings
+	for i in range(5):
+		var fraction: float = float(i) / 4.0
+		var degrees: float = -180.0 + fraction * 360.0
+		var x: float = plot.position.x + fraction * plot.size.x
+
+		draw_string(
+			font,
+			Vector2(x - 15, plot.end.y + 15),
+			"%.0f°" % degrees,
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			11,
+			text_color
+		)
+
 	draw_string(
 		font,
-		Vector2(plot.get_center().x - 25, plot.end.y + 22),
+		Vector2(plot.get_center().x - 25, plot.end.y + 32),
 		"Azimuth",
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
@@ -484,43 +533,66 @@ func draw_demonstration_signal(plot: Rect2) -> void:
 
 	draw_polyline(points, sweep_color, 1.5, true)
 func draw_data_source_label() -> void:
+	var source: String = "DEMONSTRATION DATA"
+
+	if scene_visualization_enabled:
+		match display_type:
+			DisplayType.PPI:
+				source = "GROUND TRUTH - PLAN POSITION"
+
+			DisplayType.B_SCOPE:
+				source = "GROUND TRUTH - AZIMUTH / DISTANCE"
+
+			DisplayType.SIGNAL_SCOPE:
+				source = "SYNTHETIC SIGNAL"
+
 	draw_string(
 		ThemeDB.fallback_font,
 		Vector2(12, size.y - 12),
-		"DEMONSTRATION DATA",
+		source,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
 		11,
 		text_color
 	)
 func inspect_next_contact() -> void:
-	if demonstration_contacts.is_empty():
+	var contacts: Array[Vector2] = get_active_contacts()
+
+	if contacts.is_empty():
 		return
 
 	inspected_contact_index = (
 		(inspected_contact_index + 1)
-		% demonstration_contacts.size()
+		% contacts.size()
 	)
 
 	queue_redraw()
 
 
 func get_visible_contact_count() -> int:
-	return demonstration_contacts.size()
-func update_example_contacts(time: float) -> void:
-	var contacts: Array[Vector2] = [
-		Vector2(
-			0.30 + sin(time * 0.4) * 0.12,
-			0.35 + cos(time * 0.4) * 0.08
-		),
-		Vector2(
-			0.65 + sin(time * 0.25) * 0.10,
-			0.45
-		),
-		Vector2(
-			0.55,
-			0.70 + sin(time * 0.6) * 0.10
-		)
-	]
+	return get_active_contacts().size()
+func set_scene_contacts(contacts: Array[Vector2]) -> void:
+	scene_contacts.assign(contacts)
+	scene_visualization_enabled = true
 
-	set_demonstration_contacts(contacts)
+	if scene_contacts.is_empty():
+		inspected_contact_index = 0
+	else:
+		inspected_contact_index = clampi(
+			inspected_contact_index,
+			0,
+			scene_contacts.size() - 1
+		)
+
+	queue_redraw()
+
+
+func clear_scene_contacts() -> void:
+	scene_contacts.clear()
+	queue_redraw()
+
+func get_active_contacts() -> Array[Vector2]:
+	if scene_visualization_enabled:
+		return scene_contacts
+
+	return demonstration_contacts
